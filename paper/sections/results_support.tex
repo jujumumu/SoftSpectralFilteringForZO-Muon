@@ -1,0 +1,82 @@
+\clearpage
+\section{Supporting results}
+\label{app:results}
+
+% Keep results tables and their interpretation together in the appendix.
+\begingroup
+\let\resultstable\table
+\renewcommand{\table}[1][]{\resultstable[H]}
+
+\subsection{Original comparison and recorded training loss}
+
+Table~\ref{tab:results-original-by-seed} gives the positions and outcomes for the
+checkpoints selected in the original comparison. The full five-seed baseline
+cohort is reported separately in Table~\ref{tab:results-baseline-variability}.
+
+\input{tables/results_original_by_seed.tex}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figureA1_training_loss.pdf}
+\caption{Recorded minibatch training cross-entropy for all five original
+configurations. MeZO logs the mean of the two perturbed losses on the same
+minibatch; ZO-Muon and the soft variants log the pre-update center loss. Steps
+are binned by their end positions into nonoverlapping 1,000-forward windows
+and averaged within seed, weighting by minibatch size. The lines are means of
+the seed-specific values at the window midpoints; the bands are $\pm$ sample SD
+across seeds 0--2. Binning makes the minibatch traces readable without additional
+smoothing. Both panels use linear scales and the same zero-based loss axis.}
+\label{fig:logged-training-loss}
+\end{figure}
+
+In Figure~\ref{fig:logged-training-loss}, MeZO's logged loss falls through the
+run. ZO-Muon's center loss starts to rise after the early drop, while the soft
+$c=4$ center loss continues to decline more gradually and finishes near its minimum.
+These are measurements on successive training minibatches, rather than
+periodic scores on the entire train set. The two panels use different loss
+measurements, so their levels do not rank the methods against one another.
+
+\clearpage
+\subsection{Exploratory endpoints and held-out scores}
+
+Table~\ref{tab:exploratory-endpoints} compares validation metrics at the 20,000
+retained-forward endpoint. Table~\ref{tab:exploratory-heldout} reports test
+metrics at the checkpoints selected on validation. The latter table includes
+new checkpoint scores for seeds 6--7 and earlier scores for seed 8, once per
+condition and seed. All use the same held-out examples as the original study.
+
+\input{tables/exploratory_endpoints.tex}
+\input{tables/exploratory_heldout.tex}
+
+\subsection{Baseline variability}
+
+In the full five-seed baseline cohort (Table~\ref{tab:results-baseline-variability}),
+ZO-Muon scores are more dispersed than MeZO scores. Three seeds also enter the
+original comparison, so this cohort is not an independent replication.
+
+\input{tables/results_baseline_variability.tex}
+
+\clearpage
+\subsection{Alignment and shortcut diagnostics}
+
+Table~\ref{tab:alignment} gives the matched alignment comparisons. Soft $c=4$
+had higher cosine and inner product more often against MeZO than against
+ZO-Muon, but its typical proposed update was also much larger than MeZO's
+at the selected rates. These diagnostics use multiple contexts from each
+reference trajectory, rather than independent training replicates.
+
+In Table~\ref{tab:shortcut-damping-error}, the two damping scalars use
+the same archived per-matrix statistics. Close agreement there does not show the approximation would be as close on its
+own training trajectory. Table~\ref{tab:shortcut-timing} records the step
+region of the matched seed-7 window; the region includes basis and filter
+work but excludes validation and saving. Its 2,800 steps per condition are
+measurements within one training run per condition. The variance run resumed
+from its 6,000-forward checkpoint; the shortcut run trained from pretrained
+weights through the window. The comparison matches seed and forward position,
+while allowing different weights and sessions.
+
+\input{tables/alignment.tex}
+\input{tables/shortcut_damping_error.tex}
+\input{tables/shortcut_timing.tex}
+
+\endgroup

@@ -1,0 +1,62 @@
+protocol_version: chunk1-v1
+model:
+  repo: facebook/opt-125m
+  revision: 27dcfa74d334bc871f3234de431e71c6eeba5dd6
+  dtype: float32
+  attention_implementation: eager
+tokenizers:
+  - repo: facebook/opt-125m
+    revision: 27dcfa74d334bc871f3234de431e71c6eeba5dd6
+  - repo: facebook/opt-350m
+    revision: 08ab08cc4b72ff5593870b5d527cf4230323703c
+datasets:
+  sst2:
+    repo: stanfordnlp/sst2
+    revision: 8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb
+    subset: default
+    splits: [train]
+    expected_rows: {train: 67349}
+  rte:
+    repo: aps/super_glue
+    revision: 3de24cf8022e94f4ee4b9d55a6f539891524d646
+    subset: rte
+    splits: [train, validation]
+    expected_rows: {train: 2490, validation: 277}
+  boolq:
+    repo: google/boolq
+    revision: 35b264d03638db9f4ce671b711558bf7ff0f80d5
+    subset: default
+    splits: [train]
+    expected_rows: {train: 9427}
+data:
+  seed: 42
+  sizes: {train: 1000, validation: 500, held_out: 1000}
+preprocessing:
+  prompt_version: mezo-552cb1b-no-demo-v1
+  use_fast: false
+  bos_token_id: 0
+  pad_token_id: 1
+  max_length: 2048
+  padding_multiple: 8
+  truncation: preserve_bos_and_tail
+  candidates:
+    sst2: [' terrible', ' great']
+    rte: ['Yes', 'No']
+    boolq: ['Yes', 'No']
+  original_label_to_candidate:
+    sst2: {'0': 0, '1': 1}
+    rte: {'0': 0, '1': 1}
+    boolq: {'true': 0, 'false': 1}
+evaluation:
+  batch_examples: 16
+  task_order: [sst2, rte, boolq]
+  scoring: mean_answer_token_log_probability
+  loss: candidate_cross_entropy
+  ties: first_candidate
+  use_cache: false
+  output_attentions: false
+  output_hidden_states: false
+  dtype: float32
+provenance:
+  mezo: 552cb1b710767f9a6e1dc8f9645d7640376f9941
+  zo_muon: 166a8f33d88d54906dad13702a38f31910b5da26

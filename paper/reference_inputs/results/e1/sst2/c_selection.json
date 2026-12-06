@@ -1,0 +1,97 @@
+{
+  "candidates": [
+    {
+      "c": 0.25,
+      "config": "soft_c0.25",
+      "mean_accuracy": 0.8213333333333334,
+      "mean_loss": 0.4250308188082099,
+      "seed_validation": [
+        {
+          "accuracy": 0.812,
+          "loss": 0.45585828078230856,
+          "seed": 0
+        },
+        {
+          "accuracy": 0.808,
+          "loss": 0.4252223047975934,
+          "seed": 1
+        },
+        {
+          "accuracy": 0.844,
+          "loss": 0.39401187084472783,
+          "seed": 2
+        }
+      ]
+    },
+    {
+      "c": 1.0,
+      "config": "soft_c1",
+      "mean_accuracy": 0.836,
+      "mean_loss": 0.38370721214381914,
+      "seed_validation": [
+        {
+          "accuracy": 0.824,
+          "loss": 0.39262764893887037,
+          "seed": 0
+        },
+        {
+          "accuracy": 0.85,
+          "loss": 0.37615576090799446,
+          "seed": 1
+        },
+        {
+          "accuracy": 0.834,
+          "loss": 0.38233822658459254,
+          "seed": 2
+        }
+      ]
+    },
+    {
+      "c": 4.0,
+      "config": "soft_c4",
+      "mean_accuracy": 0.854,
+      "mean_loss": 0.3687488711798682,
+      "seed_validation": [
+        {
+          "accuracy": 0.858,
+          "loss": 0.3578544872384224,
+          "seed": 0
+        },
+        {
+          "accuracy": 0.842,
+          "loss": 0.3773553680374745,
+          "seed": 1
+        },
+        {
+          "accuracy": 0.862,
+          "loss": 0.3710367582637078,
+          "seed": 2
+        }
+      ]
+    }
+  ],
+  "chosen_c": 4.0,
+  "chosen_config": "soft_c4",
+  "criterion": "mean selected-checkpoint validation accuracy, lower mean loss, c1 preferred, smaller c; no test results",
+  "input_hashes": {
+    "soft_c0.25": [
+      "03c4f94d779dc16ac8167a2df5840117dbde48265d066298bd1a23a17bec4458",
+      "c6357df2ffed6be3cbfd7cf0b666a78b09cc64cec69d233928dc6a094a969a56",
+      "19d770b60483ef185c6bca5bfb1c582c113bc80a45978cc250ad64bf778a644c"
+    ],
+    "soft_c1": [
+      "6e7642b3a25031f51208caceaa68b23a1915241eb02ff6d7e5861375c91bbb8c",
+      "c0bd4c0e956ac6190d4df8223f4f0606a97135bb55d47b578358d6a17cc9984b",
+      "3d9694519c551b84672060b1f37aac220b4c11ae9b5eb3f6988beeb2530f9120"
+    ],
+    "soft_c4": [
+      "86f427e3b9c669c0c934ede31adca8f18d70e12bde311ff396757cc7b891d528",
+      "53c12ed43a14b241fb75eaf3d410e56787d878fd8e4cd6d8b19555b7ecbcc1ae",
+      "0eba11f2c9c4c08ca0359d8ddddd6ff429b466e54131f0c2a53d5ed97a4f78eb"
+    ]
+  },
+  "record_sha256": "eba4e12c7eb0b0d0e2261c08de3d1d414a30735a9231ab7619eb9185d7948c97",
+  "schema": "e1-c-selection-v1",
+  "study_id": "08493fb132f373d4b701068b43f8437d60e90a3d37908c3101588af1c68b96f2",
+  "task": "sst2"
+}

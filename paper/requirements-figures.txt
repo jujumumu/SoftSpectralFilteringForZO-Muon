@@ -1,0 +1,2 @@
+# Exact renderer version used for the archived figures (Python 3.11+).
+matplotlib==3.11.2

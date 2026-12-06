@@ -1,0 +1,132 @@
+\section{Methods}
+\label{sec:methods}
+
+ZO-Muon first estimates an update from loss evaluations in a low-dimensional
+subspace, then applies a spectral transformation before mapping the update back to
+the model weights~\cite{lang2026zomuon}. We keep the estimator fixed and replace the
+matrix transformation with a damped version that can retain differences among the
+singular values of the estimate. We test two rules for setting the damping strength.
+
+\subsection{Zeroth-order estimates and updates}
+
+Let $\theta$ be the collection of model parameters and $\ell_B(\theta)$ the mean
+classification loss on a minibatch $B$, defined in Section~\ref{sec:setup}. For each
+matrix $W\in\mathbb R^{m\times n}$, we draw an $m\times r$ standard Gaussian
+matrix and use its thin QR decomposition to obtain the orthonormal factor
+$P\in\mathbb R^{m\times r}$, with $P^\top P=I_r$, the $r$-dimensional identity.
+For probe $i$, we draw $Z_i\in\mathbb R^{r\times n}$ with independent standard
+Gaussian entries for each matrix and perturb it along $PZ_i$. For each nonmatrix
+parameter $b$ we draw standard Gaussian noise $z_{i,b}$ of the same shape as $b$.
+These blocks form one
+joint direction $\Delta_i$ in the full parameter space. All probes use the same
+minibatch, and each perturbation is undone before the next one. With perturbation
+size $\varepsilon$ and $q$ directions, we compute
+\begin{equation}
+ a_i=\frac{\ell_B(\theta+\varepsilon\Delta_i)-\ell_B(\theta)}{\varepsilon},
+ \qquad A_i=a_i Z_i,
+ \qquad H=\frac{1}{q}\sum_{i=1}^{q} A_i .
+ \label{eq:estimate}
+\end{equation}
+The same scalar $a_i$ is used for every block. Each $H$ is specific to its matrix;
+we use one center evaluation and $q$ probe evaluations for the whole model. We fix
+one basis per matrix across all probes and the resulting update, refreshing before
+the first update and every 100 updates thereafter. Both methods use this common
+basis at refresh steps to match the paper's estimator. The released code can
+refresh inside the probe loop.
+
+The matrix weight update is $W\leftarrow W-\eta P\,T(H)$, where $T$ is the
+matrix transform and $\eta$ is the matrix learning rate. ZO-Muon uses the released
+five-step quintic approximation to the polar transform; the soft variants use the
+map below. Every unique two-dimensional tensor, including embeddings, takes the
+matrix branch. The remaining tensors use
+$b\leftarrow b-\eta_v q^{-1}\sum_i a_i z_{i,b}$ with rate $\eta_v$ and no spectral
+transformation. There is no momentum or weight decay. For comparison, MeZO uses
+one full-space Gaussian direction $z$, the central difference
+$\bigl[\ell_B(\theta+\varepsilon z)-\ell_B(\theta-\varepsilon z)\bigr]/(2\varepsilon)$,
+and subtracts that scalar times $z$ times its learning rate~\cite{mezo2023}.
+
+\noindent\begin{minipage}{\linewidth}
+\hrule\smallskip
+\textbf{One ZO-Muon or soft-filter update ($q=4$)}
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\setlength{\topsep}{3pt}
+\item Draw a minibatch $B$. Refresh the bases $P$ if due and evaluate the center loss.
+\item For $i=1,\ldots,4$, draw $\Delta_i$, evaluate the perturbed loss on $B$,
+compute $a_i$ from Eq.~\eqref{eq:estimate}, and restore the weights.
+\item For each matrix, form $H=q^{-1}\sum_i a_iZ_i$ by regenerating the seeded directions.
+\item For ZO-Muon, set $T(H)$ to the quintic output (Eq.~\eqref{eq:quintic}).
+For a soft variant, set $\rho$ by Eq.~\eqref{eq:variance-damping} or
+Eq.~\eqref{eq:energy-damping} and use $T_\rho(H)$ (Eq.~\eqref{eq:soft-map}).
+\item Lift and apply $W\leftarrow W-\eta P\,T(H)$, with $T=T_\rho$ for soft filtering.
+Use the same ordinary update for nonmatrix parameters in both methods.
+\end{enumerate}
+Both methods use five model forwards; the filter requires none.
+\smallskip\hrule
+\end{minipage}
+
+\subsection{Soft transformation}
+
+The damped polar map~\cite{mustafi2026move} is
+\begin{equation}
+ T_\rho(H)=(HH^\top+\rho I_r)^{-1/2}H,\qquad \rho>0.
+ \label{eq:soft-map}
+\end{equation}
+To see its effect, take a compact singular value decomposition $H=U\Sigma V^\top$,
+where $U$ and $V$ have $k$ orthonormal columns and $\Sigma$ contains the $k$
+positive singular values $\sigma_j$. Since $HH^\top U=U\Sigma^2$, each column
+of $U$ remains an eigenvector after adding $\rho I_r$, with eigenvalue
+$\sigma_j^2+\rho$. Applying the inverse square root to those columns gives
+\begin{equation}
+ T_\rho(H)=U\,\operatorname{diag}\!\left(
+   \frac{\sigma_j}{\sqrt{\sigma_j^2+\rho}}\right)V^\top .
+ \label{eq:soft-svd}
+\end{equation}
+Zero singular values remain zero. Modes large relative to $\sqrt{\rho}$ are mapped
+close to one, while small modes are scaled approximately by $1/\sqrt{\rho}$. As
+$\rho$ tends to zero, the map sends each positive singular value to one; this is
+the exact polar limit. When $\rho$ is much larger than all $\sigma_j^2$, the map
+is approximately $H/\sqrt{\rho}$. Increasing $\rho$ at fixed $H$
+reduces the matrix update norm and can change its direction by changing the
+ratios between singular values.
+
+\subsection{Choosing the damping scale}
+
+\paragraph{Direction variance.} Small singular values of $H$ may reflect noise in
+the finite set of probes. We estimate how much the probe contributions disagree
+and use that disagreement to set the transition scale $\sqrt{\rho}$. Let
+$\frob{\cdot}$ denote the Frobenius norm. Our rule is
+\begin{equation}
+ S=\sum_{i=1}^q\frob{A_i-H}^2,
+ \qquad \widehat{\tau}^{\,2}=\frac{S}{q(q-1)rn},
+ \qquad \rho_{\mathrm{var}}=c\,\widehat{\tau}^{\,2}(\sqrt r+\sqrt n)^2 .
+ \label{eq:variance-damping}
+\end{equation}
+Dividing $S$ by $q-1$ sums the entrywise sample variances. Dividing by $rn$
+averages them, and dividing by $q$ gives the variance scale for the mean of
+independent contributions at fixed weights, batch, and bases. For an $r\times n$
+matrix with independent Gaussian entries of standard deviation $\tau$, the expected operator norm is bounded above by
+$\tau(\sqrt r+\sqrt n)$~\cite{vershynin2012random}. Squaring this scale puts
+$\rho$ in the same units as $\sigma_j^2$.
+Our contributions can have correlated entries, so we use this as a heuristic,
+with a dimensionless multiplier $c$ fixed per run. We regenerate the seeded
+$A_i$ after $H$ is available to compute $S$. This extra pass needs no new model
+evaluations.
+
+\paragraph{Energy and shape.} If distinct contributions are nearly orthogonal in
+the Frobenius inner product, then $\frob{H}^2\approx q^{-2}\sum_i\frob{A_i}^2$.
+Together with $S=\sum_i\frob{A_i}^2-q\frob{H}^2$, this gives the shortcut
+\begin{equation}
+ \rho_{\mathrm{energy}}=c\,\frac{\frob{H}^{2}}{rn}(\sqrt r+\sqrt n)^2.
+ \label{eq:energy-damping}
+\end{equation}
+High-dimensional random directions motivate this approximation, but the loss
+coefficients can carry a shared signal. The energy of $H$ can therefore include
+signal as well as noise. This rule uses the already computed $H$, eliminating
+the extra pass for $S$ while keeping the same probes and spectral map.
+
+Both soft variants form an $r\times r$ Gram matrix and use coupled
+Newton--Schulz iterations to approximate the inverse square root in
+Eq.~\eqref{eq:soft-map}; the training step does not compute an SVD. The recurrences,
+settings and zero-input conventions are in Appendix~\ref{app:optimizer}.

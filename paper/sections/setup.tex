@@ -1,0 +1,79 @@
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Task and loss.} We fine-tune all unique parameters of pretrained
+OPT-125M~\cite{zhang2022opt} on the binary sentiment task SST-2~\cite{socher2013sst}.
+Our fixed custom split draws 1,000 training, 500 validation, and 1,000 held-out
+examples from the labeled SST-2 training partition. Following MeZO~\cite{mezo2023},
+we prompt the model to complete a review with \texttt{terrible} or \texttt{great}.
+For example $j$ and candidate $a$ in the set $\mathcal A$ of these two answers,
+let $s_j(a;\theta)$ be the mean log probability of its answer tokens under the model,
+conditioned on the prompt and preceding answer tokens. We predict the candidate
+with the larger score. If $y_j$ is the correct candidate, the loss used for both
+training and evaluation is the candidate cross-entropy
+\begin{equation}
+ \ell_B(\theta)=\frac{1}{|B|}\sum_{j\in B}
+ \left[\log\!\sum_{a\in\mathcal A} \exp s_j(a;\theta)-s_j(y_j;\theta)\right].
+ \label{eq:candidate-loss}
+\end{equation}
+Appendix~\ref{app:data} gives the split and prompt details. Training and
+scoring use FP32 model forwards on an Apple M5 Pro via Metal Performance Shaders
+(MPS).
+
+\paragraph{Original comparison and selection.} Our original comparison (E1)
+covers MeZO, ZO-Muon, and variance-based soft filtering at $c\in\{0.25,1,4\}$
+on paired training seeds 0--2. We reuse the corresponding runs and held-out
+results from the five-seed baseline study (E0).
+Each configuration gets a three-rate search: a rate from the corresponding
+baseline source (MeZO $10^{-7}$, ZO-Muon and soft $10^{-2}$ for matrices),
+one third of that rate, and three times that rate~\cite{mezo2023,lang2026zomuon}.
+Each trial starts from pretrained weights and uses 2,000 training forwards on
+seed 5. We rank rates by endpoint validation accuracy, then lower loss, then
+smaller rate. The selected rates were $3\times10^{-7}$ for MeZO and $0.03$ for
+ZO-Muon and soft matrices, each at the top of its grid. The ZO-Muon and soft
+nonmatrix rate is fixed at $10^{-7}$.
+
+Full trajectories start from pretrained weights and use 20,000 training
+forwards each: 300,000 in the original comparison across 15 runs, including
+six reused baseline runs. We evaluate at initialization and every 1,000 training
+forwards, retaining the checkpoint with highest validation accuracy, then lowest loss,
+then earliest position. The headline soft coefficient is selected across seeds
+by mean validation accuracy at those checkpoints, then lower mean loss; on an
+exact tie we prefer $c=1$, then the smaller $c$. These choices precede new held-out
+scoring; the baseline scores were already recorded. Table~\ref{tab:settings-core}
+summarizes the settings, and Appendix~\ref{app:tuning} gives the search outcomes.
+
+\input{tables/settings_core.tex}
+
+\paragraph{Controls.} All configurations share the model, split, loss,
+minibatch size, perturbation size, and validation schedule. ZO-Muon and soft
+also share basis and probe seed streams, parameter groups, and the ordinary
+update. They differ in the matrix map and solver. A common matrix rate does not
+match update norms, so the comparison cannot isolate a change in direction.
+The shared training budget gives MeZO 10,000 two-forward updates and the ZO
+family 4,000 five-forward updates; wall-clock time is not matched. Validation
+and test calls are counted separately. The rate-search budget is the same per
+configuration, but the soft family also selects among three damping settings
+using full runs. The short trials do not establish the best full-run rates.
+
+\paragraph{Exploratory comparisons and diagnostics.} We separately compare
+variance $c=4,8,16$ and energy-and-shape $c=8$ at the fixed matrix rate $0.03$ on
+seeds 6--8. These trajectories build on validation screening; eligible runs for
+seeds 6--7 were reused or continued, and the seed-8 runs start fresh. We compare
+validation accuracy at 20,000 retained training forwards.
+The later held-out audit uses validation-selected checkpoints and imports the
+already recorded seed-8 scores. We use sample standard deviation across seeds
+to describe variation from training on fixed data.
+
+To assess update alignment, we use the saved ZO-Muon states at 0, 5k, 10k, 15k,
+and 20k training forwards for seeds 0--2. From each state and its next minibatch,
+we compute the minibatch gradient $G$ by backpropagation and form each
+method's proposed update without applying it. ZO-Muon and soft $c=4$ transform
+the same reduced estimate; MeZO uses its own probe. For a hypothetical change
+$-D$, we measure $\langle D,G\rangle$, the cosine
+$\langle D,G\rangle/(\|D\|_2\|G\|_2)$, and $\|D\|_2$ over the
+concatenated unique parameters. We also compare the two $c=8$ damping scales on
+saved statistics for reduced matrices. For timing, we divide the recorded training-step
+time by the number of training forwards in the seed-7 window
+$(6{,}000,20{,}000]$, using 2,800 retained updates per condition and excluding
+validation and checkpointing.

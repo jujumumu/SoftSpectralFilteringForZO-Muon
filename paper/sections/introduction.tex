@@ -1,0 +1,122 @@
+\section{Introduction and related work}
+\label{sec:introduction}
+
+Fine-tuning a pretrained language model usually requires backpropagation. If the
+model fits in memory for inference but saving activations for the backward pass
+is too expensive, one alternative is to ask how the loss changes when the
+weights are perturbed. A few such evaluations give a noisy estimate of a useful
+update, so the way an optimizer processes that estimate matters. In particular,
+zeroth-order Muon (ZO-Muon) applies a matrix transformation that can give weak
+estimated singular modes as much weight as strong ones~\cite{lang2026zomuon}.
+We ask whether softening this transformation helps on the same budget of loss
+evaluations.
+
+\subsection{Zeroth-order fine-tuning}
+
+Zeroth-order (ZO) optimization uses function values rather than derivatives.
+For a neural network, evaluating the loss takes a forward pass. One way to
+estimate an update is to choose a Gaussian direction in parameter space and
+evaluate the loss a small distance on either side of the current weights. The
+centered difference estimates the slope along that direction. Multiplying the
+slope by the direction gives a vector in parameter space. Which direction is
+drawn matters: one measurement tells us about a single projection of the
+gradient, even when the finite difference estimates that projection accurately.
+Averaging more probes can reduce this sampling variation, at the expense of
+more model calls per update.
+
+Malladi et al. make the single-direction approach practical for language-model
+fine-tuning with MeZO~\cite{mezo2023}. MeZO perturbs weights in place and
+regenerates the noise from a seed for restoration and the update. It therefore
+avoids retaining a full perturbation buffer as well as saving activations for
+backpropagation. The authors demonstrate fine-tuning with inference-like memory
+and argue that local curvature can make ZO fine-tuning feasible despite the large
+number of parameters. Fitting in memory still leaves an efficiency question:
+with only one slope per update, how much progress can the optimizer make for a
+given number of forwards? MeZO is our full-space reference for that comparison.
+
+\subsection{Where to search: low-rank perturbations}
+
+For a matrix weight, one way to spend the forward budget more effectively is to
+probe a smaller space. LOZO constructs low-rank perturbations as products of
+two thin Gaussian factors and holds one factor fixed for several
+steps~\cite{lozo2024}. Reusing that factor confines the intervening steps to
+one subspace; the LOZO-M variant also stores momentum in reduced coordinates. Its analysis and experiments
+make the case for exploiting low-rank gradient structure rather than probing all
+entries independently. A low-rank gradient alone does not guarantee that a
+particular random basis will capture its important directions.
+
+SubZero uses orthonormal bases on both sides of a weight matrix, lifting a small
+perturbation from reduced coordinates back to the original
+weights~\cite{subzero2025}. Its analysis separates the quality of estimation
+inside the subspace from the gradient component omitted by projection. Refreshing
+the bases lets the search move beyond a single subspace. Neither this construction
+nor LOZO requires permanently replacing the model weights with low-rank adapters.
+AIM-ZO uses forward activations to maintain a broader, evolving subspace and
+selects a smaller set of its directions for individual probes~\cite{xie2026aimzo}.
+It addresses the possibility that a random basis misses informative directions.
+These methods ask where to probe. Our comparison fixes the search rule and asks
+what to do with the estimate once the probes have been made.
+
+\subsection{How to transform a matrix update: Muon}
+
+First-order Muon applies approximate orthogonalization to momentum matrices for
+hidden-layer weights~\cite{jordan2024muon}. Its idealized transform sends every
+positive singular value to one, preserving the singular directions while
+removing their original magnitude differences. Consequently, a small but nonzero
+singular component can contribute just as much as a large one to the transformed
+matrix. Bernstein and Newhouse explain the geometry through steepest descent in
+different norms~\cite{bernstein2024norm}: for an exact matrix gradient, the
+negative polar factor minimizes the local linear approximation over updates whose
+largest singular value is at most one. That interpretation depends on the input
+to the transform. If the input is noisy, the steepest direction for the estimated
+matrix need not be a good direction for the underlying objective.
+
+In practice Muon uses a short Newton--Schulz polynomial rather than computing an
+exact polar factor~\cite{jordan2024muon}. The finite polynomial and the size of
+the resulting step matter in an empirical comparison. Wen et al. show in
+language-model pretraining that optimizer rankings can depend on tuning and
+on how long training runs~\cite{wen2025fantastic}.
+Their experiments are not downstream ZO fine-tuning, but the comparison issue
+carries over: an early lead under one learning rate need not persist through the
+budget. We therefore report both learning curves and validation-selected
+checkpoints.
+
+There is also precedent for changing the target map itself. Mustafi et al. use a
+smooth version of polar orthogonalization to study first-order Muon in a
+continuous-time framework~\cite{mustafi2026move}. The regularized map retains
+relative differences among small singular values while large values approach one.
+We use the same form of map. The question here is how to choose its damping for a
+finite-sample ZO estimate and how that choice affects fine-tuning.
+
+\subsection{Spectral filtering in ZO-Muon}
+
+Lang et al. combine these ideas in ZO-Muon: they estimate matrix gradients in a
+random left subspace, apply a Muon-style transform there, then lift the update
+back to the weights~\cite{lang2026zomuon}. Their results on language and vision
+tasks show that orthogonalization can help when used with a subspace estimator;
+their comparisons also show that applying it to full-space ZO estimates need not
+help. The reduced estimator does not eliminate noise. If the weakest singular
+modes of a particular estimate are unreliable, driving all positive singular
+values toward the same scale can give those modes too much influence.
+
+ZO-MOPI addresses a similar concern by approximating partial orthogonalization
+with power iteration~\cite{chen2026zomopi}. Its target retains and normalizes the
+top singular modes while dropping the rest. It also uses projected momentum,
+so its results do not isolate the effect of truncation. Soft filtering takes a
+different approach: the strength of a mode changes continuously with its singular
+value, without a top-mode cutoff. We hypothesize that this will improve held-out
+accuracy over our reconstructed ZO-Muon baseline at the same forward budget. That
+hypothesis does not require small modes to be pure noise: the damping also
+changes the size of the update, which could itself affect training.
+
+Our contribution is an empirical comparison of the quintic and damped spectral
+maps under the same ZO-Muon estimator, using a probe-variance damping rule and a
+cheaper approximation based on the reduced estimate's energy and shape. On
+OPT-125M/SST-2, we ask three questions: does the validation-selected soft filter
+improve held-out accuracy at a fixed training-forward budget? How sensitive is
+performance to the damping strength? Can a cheaper damping rule avoid the
+extra replay of probe contributions with little change in observed accuracy?
+We use matched-state gradient diagnostics to check whether better alignment is
+a plausible explanation for any gain. The experiments concern one model and
+one task, so their conclusions are about this comparison rather than about
+which optimizer to prefer in general.

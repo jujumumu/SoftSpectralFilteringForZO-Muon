@@ -1,0 +1,1370 @@
+{
+  "identity": {
+    "contexts": [
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_0/attempts/attempt_0000/initial.pt",
+          "sha256": "1b5e34d092a1ea8c94ccee352e13d0fded6107de61a86238b847b2bc9c50f7a4"
+        },
+        "key": "seed0_f00000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_0/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "7c1b8b3691f9a8594086ee1bba032d811d3ea7378a50060ed6dc2cdea7f2736c"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_0/complete.json",
+          "sha256": "0053946a254fd28849638c7ff3d9f9e269bd4de37022076d869d98752793f2c5"
+        },
+        "seed": 0,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000003,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 0,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000003,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 0,
+            "task_id": "seed_0",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 0
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_0/attempts/attempt_0000/update_001000.pt",
+          "sha256": "7be5185d0acc4275372030d7228f02f787693bd79805e8d2f7012587595bf760"
+        },
+        "key": "seed0_f05000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_0/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "7c1b8b3691f9a8594086ee1bba032d811d3ea7378a50060ed6dc2cdea7f2736c"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_0/complete.json",
+          "sha256": "0053946a254fd28849638c7ff3d9f9e269bd4de37022076d869d98752793f2c5"
+        },
+        "seed": 0,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000003,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 0,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000003,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 0,
+            "task_id": "seed_0",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 5000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_0/attempts/attempt_0000/update_002000.pt",
+          "sha256": "dcaa31acc8331d11e1af2aa52bb7fe311e94471ac059a6f4c02c017e082727ac"
+        },
+        "key": "seed0_f10000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_0/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "7c1b8b3691f9a8594086ee1bba032d811d3ea7378a50060ed6dc2cdea7f2736c"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_0/complete.json",
+          "sha256": "0053946a254fd28849638c7ff3d9f9e269bd4de37022076d869d98752793f2c5"
+        },
+        "seed": 0,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000003,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 0,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000003,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 0,
+            "task_id": "seed_0",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 10000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_0/attempts/attempt_0000/update_003000.pt",
+          "sha256": "6de25ef3c90bb0656cdcfe3bea924aa05f43b7addd11bb3ed36b36ceef302799"
+        },
+        "key": "seed0_f15000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_0/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "7c1b8b3691f9a8594086ee1bba032d811d3ea7378a50060ed6dc2cdea7f2736c"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_0/complete.json",
+          "sha256": "0053946a254fd28849638c7ff3d9f9e269bd4de37022076d869d98752793f2c5"
+        },
+        "seed": 0,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000003,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 0,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000003,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 0,
+            "task_id": "seed_0",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 15000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_0/attempts/attempt_0000/update_004000.pt",
+          "sha256": "13803809a4d224bcfa09f73db3653789ad608d3a1f16f85986fa7974310fc59d"
+        },
+        "key": "seed0_f20000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_0/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "7c1b8b3691f9a8594086ee1bba032d811d3ea7378a50060ed6dc2cdea7f2736c"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_0/complete.json",
+          "sha256": "0053946a254fd28849638c7ff3d9f9e269bd4de37022076d869d98752793f2c5"
+        },
+        "seed": 0,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000003,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 0,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000003,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 0,
+            "task_id": "seed_0",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 20000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_1/attempts/attempt_0000/initial.pt",
+          "sha256": "612c78a2a825109be245a8617b6604d9ddb833d89ede2c8d3fbbfedafbbf96b6"
+        },
+        "key": "seed1_f00000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_1/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "a599d4c3e7e797183ccc5d68d86eb68f93c8a95bab0a843214883f7bf408f21c"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_1/complete.json",
+          "sha256": "07dc65370c6eafea1a65d7c217e560b4372b0606d422cbf2309931412260c161"
+        },
+        "seed": 1,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000004,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 1,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000004,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 1,
+            "task_id": "seed_1",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 0
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_1/attempts/attempt_0000/update_001000.pt",
+          "sha256": "e5e4e7f4d3ec12328291438e3ccb1cd0f98f23197122ce8011eb4f2a4c1e54c3"
+        },
+        "key": "seed1_f05000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_1/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "a599d4c3e7e797183ccc5d68d86eb68f93c8a95bab0a843214883f7bf408f21c"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_1/complete.json",
+          "sha256": "07dc65370c6eafea1a65d7c217e560b4372b0606d422cbf2309931412260c161"
+        },
+        "seed": 1,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000004,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 1,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000004,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 1,
+            "task_id": "seed_1",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 5000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_1/attempts/attempt_0000/update_002000.pt",
+          "sha256": "35addef11a6c1b3446014a59f5bff34ccbc81efb2f25dada607a810a0bb75a31"
+        },
+        "key": "seed1_f10000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_1/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "a599d4c3e7e797183ccc5d68d86eb68f93c8a95bab0a843214883f7bf408f21c"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_1/complete.json",
+          "sha256": "07dc65370c6eafea1a65d7c217e560b4372b0606d422cbf2309931412260c161"
+        },
+        "seed": 1,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000004,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 1,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000004,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 1,
+            "task_id": "seed_1",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 10000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_1/attempts/attempt_0000/update_003000.pt",
+          "sha256": "9c6e1385f2227437cf8e4a1c465f7726f6090a893edc33dc82f5f5a14957df2d"
+        },
+        "key": "seed1_f15000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_1/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "a599d4c3e7e797183ccc5d68d86eb68f93c8a95bab0a843214883f7bf408f21c"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_1/complete.json",
+          "sha256": "07dc65370c6eafea1a65d7c217e560b4372b0606d422cbf2309931412260c161"
+        },
+        "seed": 1,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000004,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 1,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000004,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 1,
+            "task_id": "seed_1",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 15000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_1/attempts/attempt_0000/update_004000.pt",
+          "sha256": "6458a91dee6927194192052deff7355a0346468ed73dede3fc475a16a1c65836"
+        },
+        "key": "seed1_f20000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_1/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "a599d4c3e7e797183ccc5d68d86eb68f93c8a95bab0a843214883f7bf408f21c"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_1/complete.json",
+          "sha256": "07dc65370c6eafea1a65d7c217e560b4372b0606d422cbf2309931412260c161"
+        },
+        "seed": 1,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000004,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 1,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000004,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 1,
+            "task_id": "seed_1",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 20000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_2/attempts/attempt_0000/initial.pt",
+          "sha256": "0f456ac083aa9f26fca6bfe3649e983715c31fa09b1aa378de2834ccccc47313"
+        },
+        "key": "seed2_f00000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_2/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "e6c2f5ff67bd1a0d88eee6a0afb816fd313ddc5a4ac0986cae712ee919dab5e6"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_2/complete.json",
+          "sha256": "427f4fd8fbff6281d78cb0ec2e2533b398ac183aa21dd860887bd18c6021bb46"
+        },
+        "seed": 2,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000005,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 2,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000005,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 2,
+            "task_id": "seed_2",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 0
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_2/attempts/attempt_0000/update_001000.pt",
+          "sha256": "bd02e0428adf6cfa1be346061d94b90844025b0075b7f7b37d60b31afc028711"
+        },
+        "key": "seed2_f05000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_2/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "e6c2f5ff67bd1a0d88eee6a0afb816fd313ddc5a4ac0986cae712ee919dab5e6"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_2/complete.json",
+          "sha256": "427f4fd8fbff6281d78cb0ec2e2533b398ac183aa21dd860887bd18c6021bb46"
+        },
+        "seed": 2,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000005,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 2,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000005,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 2,
+            "task_id": "seed_2",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 5000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_2/attempts/attempt_0000/update_002000.pt",
+          "sha256": "dc5390cc25bbf1f92772b065daad7e8f21751fb27a403a927185316212dc887b"
+        },
+        "key": "seed2_f10000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_2/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "e6c2f5ff67bd1a0d88eee6a0afb816fd313ddc5a4ac0986cae712ee919dab5e6"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_2/complete.json",
+          "sha256": "427f4fd8fbff6281d78cb0ec2e2533b398ac183aa21dd860887bd18c6021bb46"
+        },
+        "seed": 2,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000005,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 2,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000005,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 2,
+            "task_id": "seed_2",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 10000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_2/attempts/attempt_0000/update_003000.pt",
+          "sha256": "fd25256d218ab2f85074c637f39393284fa957434937d7e2998fb1fc39b88b8f"
+        },
+        "key": "seed2_f15000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_2/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "e6c2f5ff67bd1a0d88eee6a0afb816fd313ddc5a4ac0986cae712ee919dab5e6"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_2/complete.json",
+          "sha256": "427f4fd8fbff6281d78cb0ec2e2533b398ac183aa21dd860887bd18c6021bb46"
+        },
+        "seed": 2,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000005,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 2,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000005,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 2,
+            "task_id": "seed_2",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 15000
+      },
+      {
+        "checkpoint": {
+          "path": "results/e0/zomuon/tasks/seed_2/attempts/attempt_0000/update_004000.pt",
+          "sha256": "419112b761cd2065a163643988936f358c303040e2a6154fe39aa3a130b8c3eb"
+        },
+        "key": "seed2_f20000",
+        "ledgers": [
+          {
+            "path": "results/e0/zomuon/tasks/seed_2/attempts/attempt_0000/ledger.jsonl",
+            "sha256": "e6c2f5ff67bd1a0d88eee6a0afb816fd313ddc5a4ac0986cae712ee919dab5e6"
+          }
+        ],
+        "run_record": {
+          "path": "results/e0/zomuon/tasks/seed_2/complete.json",
+          "sha256": "427f4fd8fbff6281d78cb0ec2e2533b398ac183aa21dd860887bd18c6021bb46"
+        },
+        "seed": 2,
+        "task_identity": {
+          "spec": {
+            "basis_device": "cpu",
+            "basis_seed": 2000005,
+            "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+            "budget": 20000,
+            "calls_per_step": 5,
+            "data_seed": 2,
+            "epsilon": 0.001,
+            "method": "zomuon",
+            "perturbation_seed": 1000005,
+            "protocol": {
+              "batch_examples": 16,
+              "diagnostic_forwards": [
+                5000,
+                10000,
+                15000,
+                20000
+              ],
+              "full_budget": 20000,
+              "rank": 64,
+              "refresh_interval": 100,
+              "rolling_forwards": 200,
+              "trial_budget": 2000,
+              "validation_interval": 1000
+            },
+            "rate": 0.03,
+            "rate_hex": "0x1.eb851eb851eb8p-6",
+            "seed": 2,
+            "task_id": "seed_2",
+            "vector_learning_rate": 1e-07
+          },
+          "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+        },
+        "training_forwards": 20000
+      }
+    ],
+    "device": "mps",
+    "environment": {
+      "chip": "Apple M5 Pro",
+      "device": "mps",
+      "git": {
+        "head": null,
+        "note": "head=null means no existing commit; untracked files are included in status",
+        "status_porcelain": "?? .gitignore\n?? CHUNK_1_PLAN.md\n?? CHUNK_2_PLAN.md\n?? CHUNK_3_PLAN.md\n?? CHUNK_4_PLAN.md\n?? CHUNK_5_PLAN.md\n?? CHUNK_6_PLAN.md\n?? CHUNK_7_PLAN.md\n?? CS182Proposal.pdf\n?? PROJECT_PLAN.md\n?? README.md\n?? configs/\n?? data/\n?? projectnotes.md\n?? pyproject.toml\n?? references/\n?? research/\n?? results/\n?? scripts/\n?? src/\n?? tests/\n?? uv.lock"
+      },
+      "implementation_snapshot": {
+        "files": {
+          "configs/chunk2_smoke.yaml": "cdbcf29136e2307c96c4aece912dfbbeade10eba8a4373bcf51ecc7022ca1acb",
+          "configs/chunk3_smoke.yaml": "70c13dbcb015ad80fbeffe4bef89ab1bc081b8e1d7bc7cdfeadea43bc463b2ec",
+          "configs/foundation.yaml": "094a77c494d5f5dda2560e180aa71bafcb0de1a0727ebf4e2c75c76c322eef1e",
+          "pyproject.toml": "ca5d84d8531ecb83d3d1ebbb211e58ea820411c761af938ea4e71deb394ddc2f",
+          "scripts/audit_tokenization.py": "10475ca0fa092f873683f386f41a8eb767ec81821cd3a93a1394331c6ea6bdfb",
+          "scripts/check_mezo_device.py": "9fe0b71a5fae0b718bd6e2228fd5394019ef43790effea23323be8b9d9038a99",
+          "scripts/check_model.py": "db0eecf23db40092494ffd9c0cdd09cad312a5c6a5d5166807c2cf56f38c9707",
+          "scripts/check_zomuon_device.py": "ba044660ad3a9e4bdfa1cba9bcff20aedf3b36e38eac7179b494f3fe50c55a4d",
+          "scripts/compare_smoke.py": "3e32735003b70fb3d2c90656036be40babe151d92fce4eeb922716624f2ecaee",
+          "scripts/compare_zomuon_smoke.py": "952b85eea9e87b98ee9304b4e6b3c2b537fcc75f46862bfe1886ab6b0f685d39",
+          "scripts/demo_e1_progress.py": "6a19eb92bda6d5457ee13d6536a38980974ee5f6885cc14b920679bd87795218",
+          "scripts/e0_mezo.py": "fc2bbae6dd615e3aecfeff79db918f31412b776513722d47fc2f08c149fdb8d2",
+          "scripts/e0_zomuon.py": "960976a43d2f2a6ea9b1e8b14653dd4a2c6dcf4f60a857f393feb8a7b282dbae",
+          "scripts/e1_boolq.py": "fd195794593b06749428cd317e4a66bed498740afb5619480f00ff2f8f897f10",
+          "scripts/e1_rte.py": "333efe3f2f3bc8e13275e049e4d69616ffaa5d4f95dde302dffcc26feef46b11",
+          "scripts/e1_sst2.py": "9a37fb60c54156cc4d821a1d8da36e7bb5738b70e409209ab6c40640d71afdd2",
+          "scripts/evaluate_pretrained.py": "b90a4116992c88725ac8c19f20c963f94f234e6e3e574c9a0717f670715142c4",
+          "scripts/investigate_sst2.py": "f21de53dd9d4ffb5ce0a614b30c3a0669f8e062bce8ec64c830ee31f1d91d418",
+          "scripts/prepare_data.py": "8a3327831d72e2fa52f8f48e4d007016879a003c4a3dcedf99a8f9296009bc55",
+          "scripts/regenerate_metrics.py": "a33284c1654a080aa80719367ff64433c10e7c7cac007cd2dc67e0258fbbc906",
+          "scripts/run_e1.py": "504ba0884a71c3413b8bd27b39683dda9b0471c3eb451d0700c187b5035ced36",
+          "scripts/run_e2.py": "e04c586c8ad697222e8caa68e1fcce4ed55f28043efd9b11ae165d9931930328",
+          "scripts/run_e3.py": "a5b6f41e66e3cdd325fb0fa5ec67ff7669b7d1d77a54af8ffe08898e3d64cedd",
+          "scripts/smoke_soft_filter.py": "0551f7ec21293218900f1140aa5e0f50c8d6ee3e697634324e5c9356a95d5da5",
+          "scripts/train_mezo.py": "e8529f1db7fa3f2ecfbe4bf3d3c29f3ac29517b5319884801d767f3a3ffeeeac",
+          "scripts/train_zomuon.py": "3dd643eb88078ab5e5d376fe3e7ad63eab4aec73ee8c7fd2f2e8121cb5d87f74",
+          "src/cs182_project/__init__.py": "e725e4733beb720a7fc42020509314f66f1475b8f28d126bdd10e409a06d42ea",
+          "src/cs182_project/core.py": "ad9c191ce69097c2d74432e7339786e323eccdb96b23c9089b6f3e7166269236",
+          "src/cs182_project/data.py": "9e1124d663aa481c748c8971b864856d32dffb9a711137b6bf420721d7d64466",
+          "src/cs182_project/diagnostic_progress.py": "ba28d21f79ed345bcd52e52c3839b7ce2f1a38f8d0d17f39a5d14e48391161ba",
+          "src/cs182_project/diagnostic_reports.py": "fe3dc1604111a4f744672250d58358555b1a46a493a71dff8d09e4803dac4284",
+          "src/cs182_project/diagnostic_storage.py": "d11a6dc5665e8c0c0c6d0ad37f9c866367997dbe9d808c25bb812f5096c7db76",
+          "src/cs182_project/diagnostic_validation.py": "8a8c7a48c608a14686211a757807e445f93c29bd04b268446158f1c3bbf17f27",
+          "src/cs182_project/e0.py": "c8d0acef5859395d0f994996a9be4e5690337b9d024f395cb471dd4bb3dd0480",
+          "src/cs182_project/e0_analysis.py": "931b9f6d915ac2535bc2b193bf1a1dbeb7e11306d705b9052e1b91c945dc9c39",
+          "src/cs182_project/e0_evaluation.py": "fa2d152c684509927d8fdb4d20a764a724ed06de55e476ffef40b524017039f5",
+          "src/cs182_project/e0_progress.py": "b599e9e750e3ed7bd13025fab6fe79d71a04a9ad970526b8b53374ba2a1c3432",
+          "src/cs182_project/e0_storage.py": "30f82bfd4a94eda48428ede175f01ca3a8e71665efad2ad5113ef00c9badd2fc",
+          "src/cs182_project/e1.py": "4fccc4a94d22713d7951c696b48a462af2863393341d7f0bfb01ac901a98edcd",
+          "src/cs182_project/e1_analysis.py": "ae05e634993c310426fc5eb7ad4814028fcfce6a248af440c68d001d63167227",
+          "src/cs182_project/e1_imports.py": "82b040e483ff4df0f4d263200a9b5acc73343a7d7b8646c73470231f7b169e46",
+          "src/cs182_project/e1_progress.py": "c919fb53c3ec4791dbe4c54873cfac92777056ba5dc02a987e9c9ff395d8cabc",
+          "src/cs182_project/e2.py": "b81279296c47fc9537233fb33eff7bc13423b6ac713a0755ae61eac496e9346c",
+          "src/cs182_project/e2_measure.py": "7094d8a5e86025c06551efd21d4f26d90928df931d2acdb3232fe0518981382c",
+          "src/cs182_project/e3.py": "5ab387d2219836b5715a9b84f824741b13796f87a2dca83cb9989ea3fe6d8422",
+          "src/cs182_project/e3_math.py": "c7cded1113c7c46703a26c104a67e38c450481bb42e05c0c06ef5c508e908863",
+          "src/cs182_project/evaluate.py": "e086ccb1b6864522d144d8d527209cc776a431f05ffa74a4449f871a7f6eaa71",
+          "src/cs182_project/mezo.py": "0b65a9243504b5e197c3339c8ed90c816e06836f7801b3cbb09e7700624c35d2",
+          "src/cs182_project/objective.py": "cfa58c2bb33e90a24b98e6cc506aebfdf5b7181e0dd3bf9badd1e7cbf7c1c83f",
+          "src/cs182_project/prompts.py": "79a1bb108e193c78b2858c32e5b13ddaaa4532bf10b52b4535a2fce75cce0ced",
+          "src/cs182_project/runtime.py": "175e30c0033523525d1c88948c6868e93ab8eb6a19b49d9148d7109e6e2d5750",
+          "src/cs182_project/soft_math.py": "ec2706743ca84b92494f6b3abf7b876327f80fb5e68bff8e950c47ff1431679f",
+          "src/cs182_project/soft_smoke.py": "f9363d0a800f2afa461163dab4f8c0014df713e9598a41f7b0f04c7cc2298f92",
+          "src/cs182_project/soft_zomuon.py": "6b7a172aa951ad4776b86837d62a8fdbd991728f7be242a60870a2a8ca18c898",
+          "src/cs182_project/tokenization.py": "2f4d18c9f0e267d5002a1e2a3f4c506e88f0f130677e7da422b3d438d2f86345",
+          "src/cs182_project/train.py": "891142a12431fecac5ed14dfdaf46ae5841d59482f2bf24b5b1be6c1743dd9d3",
+          "src/cs182_project/trainer.py": "ae9c6a0a9baeaca3041e9f14e0a34a7377e15f80cd9c71a77a06996200136052",
+          "src/cs182_project/training_state.py": "ba34cb30770ea88820ba8dcbeb2f46a6a9e7f89468e114aa872ed10d4e847654",
+          "src/cs182_project/zomuon.py": "fbd4119e1c313b632a07f542d25079a867166648352559aa63b57c054bd959d2",
+          "src/cs182_project/zomuon_math.py": "1ccd4de40c6bfe3c55d112f0e7f3ae2555ef4fedb930c75d8be5041f09a466b5",
+          "tests/test_data.py": "c5ff9ee93178fb6ca6ca1dde11537b178c9d9317cf29ad7eb7ee1c40ce86fe55",
+          "tests/test_diagnostic_integrity.py": "57c8711ec195fbcdf9107851ebca68ce7331d96cc9c2359db0d903ac979cd1cf",
+          "tests/test_diagnostic_validation.py": "0ec3758f968c1b010d6383fcbfb42e7141c0da78843670c392aa40b125bca7ba",
+          "tests/test_diagnostics_workflow.py": "f87bd1d630d989e5710d3b2e86ec35433865b24e2cfcf1c9d5ecfb388ace79d1",
+          "tests/test_e0_analysis.py": "26da91a4adc088d7111418afc4ea7085536ae969298eb946b4c79deebb134f02",
+          "tests/test_e0_evaluation.py": "574e41609f8747764d9df2ddb2349d54adf0563913cccacbabe3b893273ef4f0",
+          "tests/test_e0_progress.py": "2d741b70e383f24cfd074bc2a659f8c55b3fd073e687354fd888314b9ab9bb33",
+          "tests/test_e0_trainer.py": "5a04d92b61fa7c0d97f2f205ae3c86fa910b6c09d9c7d6e82685c713d35266d2",
+          "tests/test_e0_workflow.py": "86dd67b03b4bdfabb35ddac9d717361c5344a638f9c6eee8678b0b56b63fd5b1",
+          "tests/test_e1_analysis.py": "1c3b56e06dd68d5ec353002a84c22a37740b33919a120ae6dfa4f750390b9605",
+          "tests/test_e1_entrypoints.py": "257ed64951effbc2bdb76f5fe27713cc03f285cc4a3ee85463cdfcba5e3f5460",
+          "tests/test_e1_imports.py": "053a324d0263a2fc9f7bebcda74e411afba16461ef00c987e5091126c3dee9a9",
+          "tests/test_e1_progress.py": "1df4143903a01cd29e4f08f7e4cabc9351db207cf6e58a93f58e51c7bd72bd53",
+          "tests/test_e1_workflow.py": "fda8067bef431b2bdef0771b3008a7c557dab6f6beb0acdd4f61832241164ae9",
+          "tests/test_e2_measure.py": "1cc7f9591f56d4a7e6b51ccc60fa2a1a4a9b0182b2148a39a9be2a7bb276c8bd",
+          "tests/test_e3_math.py": "49c51843fd4fc125496119f1e53519abca5c946c9c91ebecd1d19abf828ed6d1",
+          "tests/test_evaluate.py": "4c30c4c249e0fcc953eddf601e1377b54777cb26584938af8fa80ed676291feb",
+          "tests/test_mezo.py": "2f573c2cdeecda77cabcce070f6ba07a7c2e6a267abdeb6782d2936bc28d1038",
+          "tests/test_objective.py": "64c2e3e7212c00ebb02d5a9a539fa6a34553affbc343ccf511585bd724c29923",
+          "tests/test_prompts.py": "ef07b31c7e97fb48d336417990a14eff79b1ff20e562f3493c71cccb31304cbe",
+          "tests/test_soft_math.py": "32fc45d413390ce68f8a827f1804f0607837e701a29efd82fa3d524be4255199",
+          "tests/test_soft_smoke.py": "6d6b8945e19aa44b43867930a560e708c110b8a2d9ec715d9348e55741f0ac7d",
+          "tests/test_soft_zomuon.py": "07652c452a33c726329be9fd8b8f4dff5b862b0c1cd50851b5bfd6845921d0d6",
+          "tests/test_tokenization.py": "31bb9e65f2e7ecddb118353a00ba79450e9e5f396681e6e7df9ee1468b7d1c60",
+          "tests/test_train.py": "ccb7be24d5b68a03c6b26c1b4acb6f18542f16ee8d1cbe4089b4af4ffe8a8575",
+          "tests/test_trainer.py": "9fa9c7234b8d491f7dd766fd9344ece983fa0c740528235d1dffd71a5f497b2c",
+          "tests/test_training_state.py": "5ab85595cae62d5d18fcfb44369a504ed2b35f8d5423f33e5a49d17a18a22a62",
+          "tests/test_zomuon.py": "b40c2732b280053b36b814d6a45e14d20b1ecf0fa602d899c9cca0d87e973846",
+          "tests/test_zomuon_math.py": "356c441b570198fc0901fff8b3f9517a77342632fd3d627ff564fe4a409ea444",
+          "tests/test_zomuon_trainer.py": "00143e451a9575a16c92f27dfec800461bf77fb4b5233223f8701c00a1f27648",
+          "uv.lock": "b5e97473210b463e8ecfa5dbcce2838cbf9bde1b6e019f0def00c137fc5f8f10"
+        },
+        "sha256": "fa676dd183ca700bca9a5e47f7fd0128d83dffd4febc478a12024d306514ffb8"
+      },
+      "machine": "arm64",
+      "macos": "26.4",
+      "mps_available": true,
+      "mps_built": true,
+      "mps_fallback_env": "unset",
+      "packages": {
+        "datasets": "4.8.5",
+        "huggingface-hub": "0.36.2",
+        "numpy": "2.5.5",
+        "psutil": "7.2.2",
+        "pyarrow": "26.0.1",
+        "pytest": "9.2.0",
+        "tokenizers": "0.22.2",
+        "torch": "2.15.0",
+        "transformers": "4.57.6"
+      },
+      "physical_memory_bytes": 51539607552,
+      "platform": "macOS-26.4-arm64-arm-64bit",
+      "python": "3.12.16",
+      "torch_cpu_threads": 6
+    },
+    "foundation": {
+      "data": {
+        "seed": 42,
+        "sizes": {
+          "held_out": 1000,
+          "train": 1000,
+          "validation": 500
+        }
+      },
+      "datasets": {
+        "boolq": {
+          "expected_rows": {
+            "train": 9427
+          },
+          "repo": "google/boolq",
+          "revision": "35b264d03638db9f4ce671b711558bf7ff0f80d5",
+          "splits": [
+            "train"
+          ],
+          "subset": "default"
+        },
+        "rte": {
+          "expected_rows": {
+            "train": 2490,
+            "validation": 277
+          },
+          "repo": "aps/super_glue",
+          "revision": "3de24cf8022e94f4ee4b9d55a6f539891524d646",
+          "splits": [
+            "train",
+            "validation"
+          ],
+          "subset": "rte"
+        },
+        "sst2": {
+          "expected_rows": {
+            "train": 67349
+          },
+          "repo": "stanfordnlp/sst2",
+          "revision": "8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb",
+          "splits": [
+            "train"
+          ],
+          "subset": "default"
+        }
+      },
+      "evaluation": {
+        "batch_examples": 16,
+        "dtype": "float32",
+        "loss": "candidate_cross_entropy",
+        "output_attentions": false,
+        "output_hidden_states": false,
+        "scoring": "mean_answer_token_log_probability",
+        "task_order": [
+          "sst2",
+          "rte",
+          "boolq"
+        ],
+        "ties": "first_candidate",
+        "use_cache": false
+      },
+      "model": {
+        "attention_implementation": "eager",
+        "dtype": "float32",
+        "repo": "facebook/opt-125m",
+        "revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6"
+      },
+      "preprocessing": {
+        "bos_token_id": 0,
+        "candidates": {
+          "boolq": [
+            "Yes",
+            "No"
+          ],
+          "rte": [
+            "Yes",
+            "No"
+          ],
+          "sst2": [
+            " terrible",
+            " great"
+          ]
+        },
+        "max_length": 2048,
+        "original_label_to_candidate": {
+          "boolq": {
+            "false": 1,
+            "true": 0
+          },
+          "rte": {
+            "0": 0,
+            "1": 1
+          },
+          "sst2": {
+            "0": 0,
+            "1": 1
+          }
+        },
+        "pad_token_id": 1,
+        "padding_multiple": 8,
+        "prompt_version": "mezo-552cb1b-no-demo-v1",
+        "truncation": "preserve_bos_and_tail",
+        "use_fast": false
+      },
+      "protocol_version": "chunk1-v1",
+      "provenance": {
+        "mezo": "552cb1b710767f9a6e1dc8f9645d7640376f9941",
+        "zo_muon": "166a8f33d88d54906dad13702a38f31910b5da26"
+      },
+      "tokenizers": [
+        {
+          "repo": "facebook/opt-125m",
+          "revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6"
+        },
+        {
+          "repo": "facebook/opt-350m",
+          "revision": "08ab08cc4b72ff5593870b5d527cf4230323703c"
+        }
+      ]
+    },
+    "provenance": {
+      "archive_references": [
+        {
+          "path": "data/manifests/sst2/manifest.json",
+          "sha256": "54445d0158994ff3819ce38a65a781db361b635ac1b76427921c5b680b2b5e5e"
+        },
+        {
+          "path": ".cache/huggingface/hub/models--facebook--opt-125m/blobs/2d74da6615135c58cf3cf9ad4cb11e7c613ff9e55fe658a47ab83b6c8d1174a9",
+          "sha256": "2d74da6615135c58cf3cf9ad4cb11e7c613ff9e55fe658a47ab83b6c8d1174a9"
+        },
+        {
+          "path": "results/e1/sst2/configs/soft_c4/selection.json",
+          "sha256": "23a5c12ba3254800431fe949a00f1f1e9ad4707e632b50b6946c4423c3e56249"
+        },
+        {
+          "path": "results/e0/mezo/selection.json",
+          "sha256": "ad755af49bc07c1ce67edbc921e551e43a74a5aef3bcea81248bef07ad5d8710"
+        },
+        {
+          "path": "results/e0/zomuon/selection.json",
+          "sha256": "f125222f28328ed2770ba2d6608a48ab094f3edb6f71ae423299a7c30102c006"
+        },
+        {
+          "path": "results/e1/sst2/AUDIT.json",
+          "sha256": "322bf7fab6ab5f8403cbefcfd23abd54fcf2a4a04df1b765fd5a2e72d1cebee5"
+        },
+        {
+          "path": "results/e1/sst2/c_selection.json",
+          "sha256": "912841b1c73a48c9cf03cc6e00749d510c65da4ff13202268b94c7c43d2fb1d5"
+        },
+        {
+          "path": "results/e0/AUDIT.json",
+          "sha256": "d61477891592bfbb94adb35d55de58bfc99ec8350c389039646574cd01001473"
+        },
+        {
+          "path": "results/e0/zomuon/study.json",
+          "sha256": "8679242e82c28e423fec102de86976406c9e8c48bed2a68f491501aa07b7c055"
+        },
+        {
+          "path": "results/e0/zomuon/tasks/seed_0/complete.json",
+          "sha256": "0053946a254fd28849638c7ff3d9f9e269bd4de37022076d869d98752793f2c5"
+        },
+        {
+          "path": "results/e0/zomuon/tasks/seed_1/complete.json",
+          "sha256": "07dc65370c6eafea1a65d7c217e560b4372b0606d422cbf2309931412260c161"
+        },
+        {
+          "path": "results/e0/zomuon/tasks/seed_2/complete.json",
+          "sha256": "427f4fd8fbff6281d78cb0ec2e2533b398ac183aa21dd860887bd18c6021bb46"
+        }
+      ],
+      "model_manifest_sha256": "e9c99128d8dcce2ab9395e1e7c01028554f2000c2c4e0f4e4e1662979f93b68b",
+      "numerical_inheritance": {
+        "accepted_current_numerical_source": "f30c4ae010af8a4326a684de6b9afde9644e49739484feda409c678622cc596e",
+        "original_e0_source": "b060781c66edae8b220788a06aebdde84b19d8c020ad0af6b66706fccd5fed6f",
+        "regression": {
+          "caller_torch_rng_unchanged": true,
+          "compared": "original pre-hook file versus current baseline",
+          "estimator_state_fingerprints_equal": true,
+          "probe_metrics_exact": true,
+          "q": 4,
+          "rank": 2,
+          "refresh_interval": 100,
+          "refresh_updates": [
+            1,
+            101
+          ],
+          "scope": "tiny CPU quadratic, no OPT",
+          "training_calls_each": 505,
+          "updates": 101,
+          "weights_max_abs_difference": 0
+        },
+        "verified_files": [
+          "src/cs182_project/mezo.py",
+          "src/cs182_project/zomuon.py",
+          "src/cs182_project/zomuon_math.py",
+          "src/cs182_project/soft_math.py",
+          "src/cs182_project/soft_zomuon.py",
+          "src/cs182_project/objective.py",
+          "src/cs182_project/prompts.py",
+          "src/cs182_project/tokenization.py",
+          "src/cs182_project/runtime.py",
+          "src/cs182_project/data.py",
+          "src/cs182_project/trainer.py",
+          "src/cs182_project/training_state.py",
+          "src/cs182_project/e0_evaluation.py"
+        ]
+      },
+      "original_source": "b060781c66edae8b220788a06aebdde84b19d8c020ad0af6b66706fccd5fed6f",
+      "selected_c": {
+        "candidates": [
+          {
+            "c": 0.25,
+            "config": "soft_c0.25",
+            "mean_accuracy": 0.8213333333333334,
+            "mean_loss": 0.4250308188082099,
+            "seed_validation": [
+              {
+                "accuracy": 0.812,
+                "loss": 0.45585828078230856,
+                "seed": 0
+              },
+              {
+                "accuracy": 0.808,
+                "loss": 0.4252223047975934,
+                "seed": 1
+              },
+              {
+                "accuracy": 0.844,
+                "loss": 0.39401187084472783,
+                "seed": 2
+              }
+            ]
+          },
+          {
+            "c": 1.0,
+            "config": "soft_c1",
+            "mean_accuracy": 0.836,
+            "mean_loss": 0.38370721214381914,
+            "seed_validation": [
+              {
+                "accuracy": 0.824,
+                "loss": 0.39262764893887037,
+                "seed": 0
+              },
+              {
+                "accuracy": 0.85,
+                "loss": 0.37615576090799446,
+                "seed": 1
+              },
+              {
+                "accuracy": 0.834,
+                "loss": 0.38233822658459254,
+                "seed": 2
+              }
+            ]
+          },
+          {
+            "c": 4.0,
+            "config": "soft_c4",
+            "mean_accuracy": 0.854,
+            "mean_loss": 0.3687488711798682,
+            "seed_validation": [
+              {
+                "accuracy": 0.858,
+                "loss": 0.3578544872384224,
+                "seed": 0
+              },
+              {
+                "accuracy": 0.842,
+                "loss": 0.3773553680374745,
+                "seed": 1
+              },
+              {
+                "accuracy": 0.862,
+                "loss": 0.3710367582637078,
+                "seed": 2
+              }
+            ]
+          }
+        ],
+        "chosen_c": 4.0,
+        "chosen_config": "soft_c4",
+        "criterion": "mean selected-checkpoint validation accuracy, lower mean loss, c1 preferred, smaller c; no test results",
+        "input_hashes": {
+          "soft_c0.25": [
+            "ba019744f2cf9464dc7e1680d726f1a4adc903dcb69aec5406fe83838e3f33c7",
+            "08e24110b8637c59a89b33e07d1f25ef09a5457b2b3c95e4af05525fbb2c15ef",
+            "80c0270a3926f79949f19d8bbe56401079821247f7742fc455b18b408b242f80"
+          ],
+          "soft_c1": [
+            "3ec13eaf4bc602f8365d9817da369a1bf8b92560c91a1286c27d946eaf1abd03",
+            "cd65b3e71ae9a2afca1fbdf161ffa455a07d6ef4473091489871f79f14727f02",
+            "3ee3f9a903e6aaf70241ae50146ef7149913696ad5e62ab9e1d4bce104d58b89"
+          ],
+          "soft_c4": [
+            "38d39d0af63532d888d79ff6ac2dca68d07ff9de4deff4f8174f58ace0af9718",
+            "15b69fa3670bc4a487e4bc5a3256fc5a4764402cad3363c7efe52982689dff86",
+            "63845ab9a09052484d7480108c3e36b00c16754eb8b335d97064d902bd1edcc2"
+          ]
+        },
+        "schema": "e1-c-selection-v1",
+        "study_id": "08493fb132f373d4b701068b43f8437d60e90a3d37908c3101588af1c68b96f2",
+        "task": "sst2"
+      }
+    },
+    "schema": "sst2-e2-v1",
+    "settings": {
+      "basis_policy": "next-update-refresh-before-estimate",
+      "c": 4.0,
+      "displacement": "parameter change would be -D",
+      "epsilon": 0.001,
+      "expected_matrix_groups": 74,
+      "matrix_rate": 0.03,
+      "mezo_rate": 3e-07,
+      "q": 4,
+      "rank": 64,
+      "refresh_interval": 100,
+      "rho_settings": {
+        "allowed_c": [
+          0.25,
+          1.0,
+          4.0
+        ],
+        "energy_reduction": "max-scaled FP32 norm; Python float64 squares/sum",
+        "name": "direction-sample-variance-v1",
+        "normalization": "S/[q*(q-1)*r*n]",
+        "residual_dtype": "torch.float32",
+        "rho_floor": null,
+        "spectral_multiplier": "c*(sqrt(r)+sqrt(n))**2",
+        "zero_h": "exact zero output before solver divisions"
+      },
+      "solver_settings": {
+        "dtype": "torch.float32",
+        "failure": "raise; no damping floor, SVD fallback or iteration extension",
+        "inverse_residual_tolerance": 0.0001,
+        "max_iterations": 50,
+        "name": "coupled-ns-fp32-v1",
+        "roundoff_amplification_limit": 0.001,
+        "scaling": "common exact power-of-two normalization of H and rho",
+        "zero_rho_rule": "partial polar; certify active rows, refuse unresolved null modes"
+      },
+      "task": "sst2",
+      "vector_rate": 1e-07
+    },
+    "source": {
+      "files": {
+        "configs/chunk2_smoke.yaml": "cdbcf29136e2307c96c4aece912dfbbeade10eba8a4373bcf51ecc7022ca1acb",
+        "configs/chunk3_smoke.yaml": "70c13dbcb015ad80fbeffe4bef89ab1bc081b8e1d7bc7cdfeadea43bc463b2ec",
+        "configs/foundation.yaml": "094a77c494d5f5dda2560e180aa71bafcb0de1a0727ebf4e2c75c76c322eef1e",
+        "pyproject.toml": "ca5d84d8531ecb83d3d1ebbb211e58ea820411c761af938ea4e71deb394ddc2f",
+        "scripts/audit_tokenization.py": "10475ca0fa092f873683f386f41a8eb767ec81821cd3a93a1394331c6ea6bdfb",
+        "scripts/check_mezo_device.py": "9fe0b71a5fae0b718bd6e2228fd5394019ef43790effea23323be8b9d9038a99",
+        "scripts/check_model.py": "db0eecf23db40092494ffd9c0cdd09cad312a5c6a5d5166807c2cf56f38c9707",
+        "scripts/check_zomuon_device.py": "ba044660ad3a9e4bdfa1cba9bcff20aedf3b36e38eac7179b494f3fe50c55a4d",
+        "scripts/compare_smoke.py": "3e32735003b70fb3d2c90656036be40babe151d92fce4eeb922716624f2ecaee",
+        "scripts/compare_zomuon_smoke.py": "952b85eea9e87b98ee9304b4e6b3c2b537fcc75f46862bfe1886ab6b0f685d39",
+        "scripts/demo_e1_progress.py": "6a19eb92bda6d5457ee13d6536a38980974ee5f6885cc14b920679bd87795218",
+        "scripts/e0_mezo.py": "fc2bbae6dd615e3aecfeff79db918f31412b776513722d47fc2f08c149fdb8d2",
+        "scripts/e0_zomuon.py": "960976a43d2f2a6ea9b1e8b14653dd4a2c6dcf4f60a857f393feb8a7b282dbae",
+        "scripts/e1_boolq.py": "fd195794593b06749428cd317e4a66bed498740afb5619480f00ff2f8f897f10",
+        "scripts/e1_rte.py": "333efe3f2f3bc8e13275e049e4d69616ffaa5d4f95dde302dffcc26feef46b11",
+        "scripts/e1_sst2.py": "9a37fb60c54156cc4d821a1d8da36e7bb5738b70e409209ab6c40640d71afdd2",
+        "scripts/evaluate_pretrained.py": "b90a4116992c88725ac8c19f20c963f94f234e6e3e574c9a0717f670715142c4",
+        "scripts/investigate_sst2.py": "f21de53dd9d4ffb5ce0a614b30c3a0669f8e062bce8ec64c830ee31f1d91d418",
+        "scripts/prepare_data.py": "8a3327831d72e2fa52f8f48e4d007016879a003c4a3dcedf99a8f9296009bc55",
+        "scripts/regenerate_metrics.py": "a33284c1654a080aa80719367ff64433c10e7c7cac007cd2dc67e0258fbbc906",
+        "scripts/run_e1.py": "504ba0884a71c3413b8bd27b39683dda9b0471c3eb451d0700c187b5035ced36",
+        "scripts/run_e2.py": "e04c586c8ad697222e8caa68e1fcce4ed55f28043efd9b11ae165d9931930328",
+        "scripts/run_e3.py": "a5b6f41e66e3cdd325fb0fa5ec67ff7669b7d1d77a54af8ffe08898e3d64cedd",
+        "scripts/smoke_soft_filter.py": "0551f7ec21293218900f1140aa5e0f50c8d6ee3e697634324e5c9356a95d5da5",
+        "scripts/train_mezo.py": "e8529f1db7fa3f2ecfbe4bf3d3c29f3ac29517b5319884801d767f3a3ffeeeac",
+        "scripts/train_zomuon.py": "3dd643eb88078ab5e5d376fe3e7ad63eab4aec73ee8c7fd2f2e8121cb5d87f74",
+        "src/cs182_project/__init__.py": "e725e4733beb720a7fc42020509314f66f1475b8f28d126bdd10e409a06d42ea",
+        "src/cs182_project/core.py": "ad9c191ce69097c2d74432e7339786e323eccdb96b23c9089b6f3e7166269236",
+        "src/cs182_project/data.py": "9e1124d663aa481c748c8971b864856d32dffb9a711137b6bf420721d7d64466",
+        "src/cs182_project/diagnostic_progress.py": "ba28d21f79ed345bcd52e52c3839b7ce2f1a38f8d0d17f39a5d14e48391161ba",
+        "src/cs182_project/diagnostic_reports.py": "fe3dc1604111a4f744672250d58358555b1a46a493a71dff8d09e4803dac4284",
+        "src/cs182_project/diagnostic_storage.py": "d11a6dc5665e8c0c0c6d0ad37f9c866367997dbe9d808c25bb812f5096c7db76",
+        "src/cs182_project/diagnostic_validation.py": "8a8c7a48c608a14686211a757807e445f93c29bd04b268446158f1c3bbf17f27",
+        "src/cs182_project/e0.py": "c8d0acef5859395d0f994996a9be4e5690337b9d024f395cb471dd4bb3dd0480",
+        "src/cs182_project/e0_analysis.py": "931b9f6d915ac2535bc2b193bf1a1dbeb7e11306d705b9052e1b91c945dc9c39",
+        "src/cs182_project/e0_evaluation.py": "fa2d152c684509927d8fdb4d20a764a724ed06de55e476ffef40b524017039f5",
+        "src/cs182_project/e0_progress.py": "b599e9e750e3ed7bd13025fab6fe79d71a04a9ad970526b8b53374ba2a1c3432",
+        "src/cs182_project/e0_storage.py": "30f82bfd4a94eda48428ede175f01ca3a8e71665efad2ad5113ef00c9badd2fc",
+        "src/cs182_project/e1.py": "4fccc4a94d22713d7951c696b48a462af2863393341d7f0bfb01ac901a98edcd",
+        "src/cs182_project/e1_analysis.py": "ae05e634993c310426fc5eb7ad4814028fcfce6a248af440c68d001d63167227",
+        "src/cs182_project/e1_imports.py": "82b040e483ff4df0f4d263200a9b5acc73343a7d7b8646c73470231f7b169e46",
+        "src/cs182_project/e1_progress.py": "c919fb53c3ec4791dbe4c54873cfac92777056ba5dc02a987e9c9ff395d8cabc",
+        "src/cs182_project/e2.py": "b81279296c47fc9537233fb33eff7bc13423b6ac713a0755ae61eac496e9346c",
+        "src/cs182_project/e2_measure.py": "7094d8a5e86025c06551efd21d4f26d90928df931d2acdb3232fe0518981382c",
+        "src/cs182_project/e3.py": "5ab387d2219836b5715a9b84f824741b13796f87a2dca83cb9989ea3fe6d8422",
+        "src/cs182_project/e3_math.py": "c7cded1113c7c46703a26c104a67e38c450481bb42e05c0c06ef5c508e908863",
+        "src/cs182_project/evaluate.py": "e086ccb1b6864522d144d8d527209cc776a431f05ffa74a4449f871a7f6eaa71",
+        "src/cs182_project/mezo.py": "0b65a9243504b5e197c3339c8ed90c816e06836f7801b3cbb09e7700624c35d2",
+        "src/cs182_project/objective.py": "cfa58c2bb33e90a24b98e6cc506aebfdf5b7181e0dd3bf9badd1e7cbf7c1c83f",
+        "src/cs182_project/prompts.py": "79a1bb108e193c78b2858c32e5b13ddaaa4532bf10b52b4535a2fce75cce0ced",
+        "src/cs182_project/runtime.py": "175e30c0033523525d1c88948c6868e93ab8eb6a19b49d9148d7109e6e2d5750",
+        "src/cs182_project/soft_math.py": "ec2706743ca84b92494f6b3abf7b876327f80fb5e68bff8e950c47ff1431679f",
+        "src/cs182_project/soft_smoke.py": "f9363d0a800f2afa461163dab4f8c0014df713e9598a41f7b0f04c7cc2298f92",
+        "src/cs182_project/soft_zomuon.py": "6b7a172aa951ad4776b86837d62a8fdbd991728f7be242a60870a2a8ca18c898",
+        "src/cs182_project/tokenization.py": "2f4d18c9f0e267d5002a1e2a3f4c506e88f0f130677e7da422b3d438d2f86345",
+        "src/cs182_project/train.py": "891142a12431fecac5ed14dfdaf46ae5841d59482f2bf24b5b1be6c1743dd9d3",
+        "src/cs182_project/trainer.py": "ae9c6a0a9baeaca3041e9f14e0a34a7377e15f80cd9c71a77a06996200136052",
+        "src/cs182_project/training_state.py": "ba34cb30770ea88820ba8dcbeb2f46a6a9e7f89468e114aa872ed10d4e847654",
+        "src/cs182_project/zomuon.py": "fbd4119e1c313b632a07f542d25079a867166648352559aa63b57c054bd959d2",
+        "src/cs182_project/zomuon_math.py": "1ccd4de40c6bfe3c55d112f0e7f3ae2555ef4fedb930c75d8be5041f09a466b5",
+        "tests/test_data.py": "c5ff9ee93178fb6ca6ca1dde11537b178c9d9317cf29ad7eb7ee1c40ce86fe55",
+        "tests/test_diagnostic_integrity.py": "57c8711ec195fbcdf9107851ebca68ce7331d96cc9c2359db0d903ac979cd1cf",
+        "tests/test_diagnostic_validation.py": "0ec3758f968c1b010d6383fcbfb42e7141c0da78843670c392aa40b125bca7ba",
+        "tests/test_diagnostics_workflow.py": "f87bd1d630d989e5710d3b2e86ec35433865b24e2cfcf1c9d5ecfb388ace79d1",
+        "tests/test_e0_analysis.py": "26da91a4adc088d7111418afc4ea7085536ae969298eb946b4c79deebb134f02",
+        "tests/test_e0_evaluation.py": "574e41609f8747764d9df2ddb2349d54adf0563913cccacbabe3b893273ef4f0",
+        "tests/test_e0_progress.py": "2d741b70e383f24cfd074bc2a659f8c55b3fd073e687354fd888314b9ab9bb33",
+        "tests/test_e0_trainer.py": "5a04d92b61fa7c0d97f2f205ae3c86fa910b6c09d9c7d6e82685c713d35266d2",
+        "tests/test_e0_workflow.py": "86dd67b03b4bdfabb35ddac9d717361c5344a638f9c6eee8678b0b56b63fd5b1",
+        "tests/test_e1_analysis.py": "1c3b56e06dd68d5ec353002a84c22a37740b33919a120ae6dfa4f750390b9605",
+        "tests/test_e1_entrypoints.py": "257ed64951effbc2bdb76f5fe27713cc03f285cc4a3ee85463cdfcba5e3f5460",
+        "tests/test_e1_imports.py": "053a324d0263a2fc9f7bebcda74e411afba16461ef00c987e5091126c3dee9a9",
+        "tests/test_e1_progress.py": "1df4143903a01cd29e4f08f7e4cabc9351db207cf6e58a93f58e51c7bd72bd53",
+        "tests/test_e1_workflow.py": "fda8067bef431b2bdef0771b3008a7c557dab6f6beb0acdd4f61832241164ae9",
+        "tests/test_e2_measure.py": "1cc7f9591f56d4a7e6b51ccc60fa2a1a4a9b0182b2148a39a9be2a7bb276c8bd",
+        "tests/test_e3_math.py": "49c51843fd4fc125496119f1e53519abca5c946c9c91ebecd1d19abf828ed6d1",
+        "tests/test_evaluate.py": "4c30c4c249e0fcc953eddf601e1377b54777cb26584938af8fa80ed676291feb",
+        "tests/test_mezo.py": "2f573c2cdeecda77cabcce070f6ba07a7c2e6a267abdeb6782d2936bc28d1038",
+        "tests/test_objective.py": "64c2e3e7212c00ebb02d5a9a539fa6a34553affbc343ccf511585bd724c29923",
+        "tests/test_prompts.py": "ef07b31c7e97fb48d336417990a14eff79b1ff20e562f3493c71cccb31304cbe",
+        "tests/test_soft_math.py": "32fc45d413390ce68f8a827f1804f0607837e701a29efd82fa3d524be4255199",
+        "tests/test_soft_smoke.py": "6d6b8945e19aa44b43867930a560e708c110b8a2d9ec715d9348e55741f0ac7d",
+        "tests/test_soft_zomuon.py": "07652c452a33c726329be9fd8b8f4dff5b862b0c1cd50851b5bfd6845921d0d6",
+        "tests/test_tokenization.py": "31bb9e65f2e7ecddb118353a00ba79450e9e5f396681e6e7df9ee1468b7d1c60",
+        "tests/test_train.py": "ccb7be24d5b68a03c6b26c1b4acb6f18542f16ee8d1cbe4089b4af4ffe8a8575",
+        "tests/test_trainer.py": "9fa9c7234b8d491f7dd766fd9344ece983fa0c740528235d1dffd71a5f497b2c",
+        "tests/test_training_state.py": "5ab85595cae62d5d18fcfb44369a504ed2b35f8d5423f33e5a49d17a18a22a62",
+        "tests/test_zomuon.py": "b40c2732b280053b36b814d6a45e14d20b1ecf0fa602d899c9cca0d87e973846",
+        "tests/test_zomuon_math.py": "356c441b570198fc0901fff8b3f9517a77342632fd3d627ff564fe4a409ea444",
+        "tests/test_zomuon_trainer.py": "00143e451a9575a16c92f27dfec800461bf77fb4b5233223f8701c00a1f27648",
+        "uv.lock": "b5e97473210b463e8ecfa5dbcce2838cbf9bde1b6e019f0def00c137fc5f8f10"
+      },
+      "sha256": "fa676dd183ca700bca9a5e47f7fd0128d83dffd4febc478a12024d306514ffb8"
+    }
+  },
+  "identity_id": "a9b8fced0d6922926afd77ce026aec0d2b674e8b3c6997f23dc423bf21ee3a69",
+  "record_sha256": "83f6e386b601af1deae7dcaf209109b4c5737ae99b3ee6714c21c19ec4b57ea6"
+}

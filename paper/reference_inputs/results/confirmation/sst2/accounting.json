@@ -1,0 +1,113 @@
+{
+  "conditions": [
+    {
+      "attempts": [
+        {
+          "failed_events": 1,
+          "path": "trajectories/variance_c8/attempts/00001/ledger.jsonl",
+          "successful_steps": 21,
+          "training_forwards": 110,
+          "validation_events": 1,
+          "validation_forwards": 32
+        },
+        {
+          "failed_events": 0,
+          "path": "trajectories/variance_c8/attempts/00002/ledger.jsonl",
+          "successful_steps": 4000,
+          "training_forwards": 20000,
+          "validation_events": 21,
+          "validation_forwards": 640
+        }
+      ],
+      "charged_extra_training_forwards": 110,
+      "condition": "variance_c8",
+      "failed_events": 1,
+      "ledger_training_forwards": 20110,
+      "ledger_validation_forwards": 672,
+      "retained_training_forwards": 20000,
+      "successful_steps": 4021,
+      "validation_passes": 22
+    },
+    {
+      "attempts": [
+        {
+          "failed_events": 0,
+          "path": "trajectories/variance_c16/attempts/00001/ledger.jsonl",
+          "successful_steps": 4000,
+          "training_forwards": 20000,
+          "validation_events": 21,
+          "validation_forwards": 672
+        }
+      ],
+      "charged_extra_training_forwards": 0,
+      "condition": "variance_c16",
+      "failed_events": 0,
+      "ledger_training_forwards": 20000,
+      "ledger_validation_forwards": 672,
+      "retained_training_forwards": 20000,
+      "successful_steps": 4000,
+      "validation_passes": 21
+    },
+    {
+      "attempts": [
+        {
+          "failed_events": 0,
+          "path": "trajectories/variance_c4/attempts/00001/ledger.jsonl",
+          "successful_steps": 4000,
+          "training_forwards": 20000,
+          "validation_events": 21,
+          "validation_forwards": 672
+        }
+      ],
+      "charged_extra_training_forwards": 0,
+      "condition": "variance_c4",
+      "failed_events": 0,
+      "ledger_training_forwards": 20000,
+      "ledger_validation_forwards": 672,
+      "retained_training_forwards": 20000,
+      "successful_steps": 4000,
+      "validation_passes": 21
+    },
+    {
+      "attempts": [
+        {
+          "failed_events": 0,
+          "path": "trajectories/energy_shape_c8/attempts/00001/ledger.jsonl",
+          "successful_steps": 4000,
+          "training_forwards": 20000,
+          "validation_events": 21,
+          "validation_forwards": 672
+        }
+      ],
+      "charged_extra_training_forwards": 0,
+      "condition": "energy_shape_c8",
+      "failed_events": 0,
+      "ledger_training_forwards": 20000,
+      "ledger_validation_forwards": 672,
+      "retained_training_forwards": 20000,
+      "successful_steps": 4000,
+      "validation_passes": 21
+    }
+  ],
+  "errors": [],
+  "expected": {
+    "conditions": 4,
+    "retained_training_forwards": 80000,
+    "test_examples": 4000,
+    "test_model_calls": 252,
+    "validation_forwards": 2688
+  },
+  "notes": [
+    "variance_c8 has 110 charged training forwards beyond retained work in recovery attempts; retained endpoint remains 20,000.",
+    "variance_c8 condition record reports 640 validation forwards; combined attempt ledgers report the complete 672. The raw condition record is preserved."
+  ],
+  "observed": {
+    "ledger_training_forwards": 80110,
+    "ledger_validation_forwards": 2688,
+    "retained_training_forwards": 80000,
+    "test_examples": 4000,
+    "test_model_calls": 252
+  },
+  "schema": "chunk10-confirmation-accounting-v1",
+  "study_id": "95f34fd658fccc1674e8e6a02fc0b30d1792170e634a32d31c69ecd5026824b5"
+}

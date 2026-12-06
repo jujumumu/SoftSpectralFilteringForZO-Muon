@@ -1,0 +1,26 @@
+\section{Settings and model selection}
+\label{app:tuning}
+
+Tables~\ref{tab:settings-core} and~\ref{tab:settings-detail} distinguish
+inherited settings from choices fixed for our comparison. The original
+rate search uses the source rates as anchors; all 15 trials are in
+Table~\ref{tab:tuning-rates}. Table~\ref{tab:tuning-original-c} shows why
+we selected $c=4$ using validation scores from the full runs.
+
+% Keep the three tables together without changing the main-text float policy.
+\begingroup
+\setlength{\intextsep}{5pt}
+\let\tuningtable\table
+\renewcommand{\table}[1][]{\tuningtable[H]}
+\input{tables/settings_detail.tex}
+\input{tables/tuning_learning_rates.tex}
+\input{tables/tuning_original_c.tex}
+
+For the follow-up we kept the matrix rate at $0.03$ and used $c=4$ as a
+reference. On seed 6, the earlier 2,000-forward screen included variance
+$c$ from $0.25$ to $128$ and other damping and rate choices. At 6,000 forwards, variance $c=4,8,16$ reached 82.4\%, 83.6\%, and 81.8\%,
+respectively. We took all three to the full comparison to see if $c=8$ still led.
+We set the shortcut to $c=8$ to match the variance reference without another
+search. The shortcut differs from the energy rule used in the early screen.
+\par
+\endgroup

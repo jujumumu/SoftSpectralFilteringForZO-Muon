@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{nips15submit_e,times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,float}
+\graphicspath{{figures/}}
+\newcommand{\frob}[1]{\left\lVert #1 \right\rVert_{\!F}}
+\usepackage{hyperref,url}
+\hypersetup{hidelinks}
+\nipsfinalcopy
+
+\title{Soft Spectral Filtering for Zeroth-Order Muon}
+
+\author{
+Andy Chen \\
+University of California, Berkeley \\
+\texttt{chenandy@berkeley.edu}
+\And
+Victor Lee \\
+University of California, Berkeley \\
+\texttt{28victorl@berkeley.edu}
+\AND
+Bryan Li \\
+University of California, Berkeley \\
+\texttt{lib@berkeley.edu}
+\And
+Justin Mu \\
+University of California, Berkeley \\
+\texttt{justinmu2007@berkeley.edu}
+}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract.tex}
+\input{sections/introduction.tex}
+
+\input{sections/methods.tex}
+\input{sections/setup.tex}
+
+\input{sections/results.tex}
+\input{sections/discussion.tex}
+
+\clearpage
+\bibliographystyle{unsrt}
+\begingroup
+\let\section\subsubsection
+\small
+\bibliography{references}
+\endgroup
+
+\appendix
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\theHtable}{appendix.\arabic{table}}
+\renewcommand{\theHfigure}{appendix.\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\input{sections/optimizer_details.tex}
+\input{sections/prompt_protocol.tex}
+\input{sections/tuning_protocol.tex}
+\input{sections/results_support.tex}
+
+\end{document}

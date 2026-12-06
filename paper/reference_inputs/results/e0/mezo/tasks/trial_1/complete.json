@@ -1,0 +1,188 @@
+{
+  "best": {
+    "accuracy": 0.584,
+    "committed_batches": 32,
+    "elapsed_seconds": 1.9514907519915141,
+    "evaluation_output": "results/e0/mezo/tasks/trial_1/validation/be9bad4a6ec5604cb3fffff78b89e336889db7c8c44fa438f1838a1c9298da3a",
+    "loss": 0.750609681148138,
+    "model_calls": 32,
+    "training_forwards": 2000,
+    "update": 1000,
+    "validation_elapsed_seconds": 2.849805040983483
+  },
+  "best_checkpoint": {
+    "path": "results/e0/mezo/tasks/trial_1/attempts/attempt_0000/best_update_001000.pt",
+    "sha256": "456caef2d361334068a573a9b77a25ccfaff1a72387ace708e26359d10945f2c"
+  },
+  "calls_per_step": 2,
+  "counters": {
+    "diagnostic_forwards": 0,
+    "failed_attempts": 0,
+    "successful_updates": 1000,
+    "training_forwards": 2000,
+    "validation_forwards": 96
+  },
+  "diagnostic_boundary_note": "Update-index snapshots retain optimizer positions. After charged discarded calls, exact training-call positions may be unavailable; each checkpoint's saved counters are authoritative. Final state is also retained.",
+  "diagnostic_checkpoints": [],
+  "final_checkpoint": {
+    "path": "results/e0/mezo/tasks/trial_1/attempts/attempt_0000/final.pt",
+    "sha256": "4b28687cb7e8649dbd2ac3e6601d6826516611d9aa1a86d5789505587c0d14ff"
+  },
+  "history": [
+    {
+      "accuracy": 0.558,
+      "committed_batches": 32,
+      "elapsed_seconds": 2.0256389169953763,
+      "evaluation_output": "results/e0/mezo/tasks/trial_1/validation/0dc9d657c3c2b91807eed9d1a33aed8f7b2fc58adb155e0a5e92863ba657530e",
+      "loss": 1.0330765542477607,
+      "model_calls": 32,
+      "training_forwards": 0,
+      "update": 0,
+      "validation_elapsed_seconds": 2.926702208002098
+    },
+    {
+      "accuracy": 0.562,
+      "committed_batches": 32,
+      "elapsed_seconds": 1.9447102520498447,
+      "evaluation_output": "results/e0/mezo/tasks/trial_1/validation/957de6243e047e1d907df74c517387f3c23b123918745899c1b5f5ab3879fd6e",
+      "loss": 0.8676822760365991,
+      "model_calls": 32,
+      "training_forwards": 1000,
+      "update": 500,
+      "validation_elapsed_seconds": 2.856799208035227
+    },
+    {
+      "accuracy": 0.584,
+      "committed_batches": 32,
+      "elapsed_seconds": 1.9514907519915141,
+      "evaluation_output": "results/e0/mezo/tasks/trial_1/validation/be9bad4a6ec5604cb3fffff78b89e336889db7c8c44fa438f1838a1c9298da3a",
+      "loss": 0.750609681148138,
+      "model_calls": 32,
+      "training_forwards": 2000,
+      "update": 1000,
+      "validation_elapsed_seconds": 2.849805040983483
+    }
+  ],
+  "identity": {
+    "spec": {
+      "basis_device": "cpu",
+      "basis_seed": 2000008,
+      "basis_seed_mapping": "data_seed + 2000003; independent CPU generator",
+      "budget": 2000,
+      "calls_per_step": 2,
+      "data_seed": 5,
+      "epsilon": 0.001,
+      "method": "mezo",
+      "perturbation_seed": 1000008,
+      "protocol": {
+        "batch_examples": 16,
+        "diagnostic_forwards": [
+          5000,
+          10000,
+          15000,
+          20000
+        ],
+        "full_budget": 20000,
+        "rank": 64,
+        "refresh_interval": 100,
+        "rolling_forwards": 200,
+        "trial_budget": 2000,
+        "validation_interval": 1000
+      },
+      "rate": 1e-07,
+      "rate_hex": "0x1.ad7f29abcaf48p-24",
+      "seed": 5,
+      "task_id": "trial_1",
+      "vector_learning_rate": 1e-07
+    },
+    "study_id": "dfa8f7860f9e83f9ce100490c34946f4b8395e9a06a1f66625a882a3f0244406"
+  },
+  "ledger_paths": [
+    "results/e0/mezo/tasks/trial_1/attempts/attempt_0000/ledger.jsonl"
+  ],
+  "ledgers": [
+    {
+      "path": "results/e0/mezo/tasks/trial_1/attempts/attempt_0000/ledger.jsonl",
+      "sha256": "b13cce363173ab3cd6e6e6cd56e4871082dfa3d821f744bb6d7d5c446678112d"
+    }
+  ],
+  "rate": 1e-07,
+  "record_sha256": "1fb652f97aea2749cdfe4d98aedc1d4ec577b52a7ae7c190f61e101b497959ad",
+  "seed": 5,
+  "status": "complete",
+  "summary": {
+    "best": {
+      "accuracy": 0.584,
+      "committed_batches": 32,
+      "elapsed_seconds": 1.9514907519915141,
+      "evaluation_output": "results/e0/mezo/tasks/trial_1/validation/be9bad4a6ec5604cb3fffff78b89e336889db7c8c44fa438f1838a1c9298da3a",
+      "loss": 0.750609681148138,
+      "model_calls": 32,
+      "training_forwards": 2000,
+      "update": 1000,
+      "validation_elapsed_seconds": 2.849805040983483
+    },
+    "best_checkpoint": "results/e0/mezo/tasks/trial_1/attempts/attempt_0000/best_update_001000.pt",
+    "counters": {
+      "diagnostic_forwards": 0,
+      "failed_attempts": 0,
+      "successful_updates": 1000,
+      "training_forwards": 2000,
+      "validation_forwards": 96
+    },
+    "discarded_training_forwards": 0,
+    "elapsed_seconds": 189.21897387504578,
+    "history": [
+      {
+        "accuracy": 0.558,
+        "committed_batches": 32,
+        "elapsed_seconds": 2.0256389169953763,
+        "evaluation_output": "results/e0/mezo/tasks/trial_1/validation/0dc9d657c3c2b91807eed9d1a33aed8f7b2fc58adb155e0a5e92863ba657530e",
+        "loss": 1.0330765542477607,
+        "model_calls": 32,
+        "training_forwards": 0,
+        "update": 0,
+        "validation_elapsed_seconds": 2.926702208002098
+      },
+      {
+        "accuracy": 0.562,
+        "committed_batches": 32,
+        "elapsed_seconds": 1.9447102520498447,
+        "evaluation_output": "results/e0/mezo/tasks/trial_1/validation/957de6243e047e1d907df74c517387f3c23b123918745899c1b5f5ab3879fd6e",
+        "loss": 0.8676822760365991,
+        "model_calls": 32,
+        "training_forwards": 1000,
+        "update": 500,
+        "validation_elapsed_seconds": 2.856799208035227
+      },
+      {
+        "accuracy": 0.584,
+        "committed_batches": 32,
+        "elapsed_seconds": 1.9514907519915141,
+        "evaluation_output": "results/e0/mezo/tasks/trial_1/validation/be9bad4a6ec5604cb3fffff78b89e336889db7c8c44fa438f1838a1c9298da3a",
+        "loss": 0.750609681148138,
+        "model_calls": 32,
+        "training_forwards": 2000,
+        "update": 1000,
+        "validation_elapsed_seconds": 2.849805040983483
+      }
+    ],
+    "lineage": {
+      "kind": "fresh_pretrained"
+    },
+    "local_model_calls": {
+      "diagnostic": 0,
+      "training": 2000,
+      "validation": 96
+    },
+    "retained_training_forwards": 2000,
+    "status": "complete",
+    "timings": {
+      "save_seconds": 8.781405624875333,
+      "training_seconds": 170.4820818689186,
+      "validation_seconds": 8.633306457020808
+    },
+    "unused_training_budget": 0
+  },
+  "task_id": "trial_1"
+}

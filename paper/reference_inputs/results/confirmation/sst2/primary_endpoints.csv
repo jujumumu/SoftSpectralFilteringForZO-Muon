@@ -1,0 +1,5 @@
+condition,seed,endpoint_training_forwards,endpoint_validation_accuracy,endpoint_validation_ce
+variance_c8,8,20000,0.86,0.3336073248424534
+variance_c16,8,20000,0.864,0.3459274655970659
+variance_c4,8,20000,0.846,0.376699774365943
+energy_shape_c8,8,20000,0.858,0.33882432659424133

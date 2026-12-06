@@ -1,0 +1,17 @@
+{
+  "archive": "paper/figure_inputs/e1_training_steps.csv.gz",
+  "archive_sha256": "731f2d1b83801b2b52f4d2774604fd50a1f28b8cf3c6fee940fe436a1b6bb854",
+  "columns": [
+    "config",
+    "seed",
+    "attempt_segment",
+    "training_forwards",
+    "update",
+    "loss",
+    "loss_kind",
+    "batch_size"
+  ],
+  "source": "results/e1/sst2/training_curves.csv",
+  "source_sha256": "2d5ed7c4de055a33a190a3db1e774fa05427ca2e56af234c3fb2fcfd85416eb5",
+  "step_rows": 78000
+}

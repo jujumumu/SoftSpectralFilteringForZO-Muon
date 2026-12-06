@@ -1,0 +1,93 @@
+\section{Optimizer implementation}
+\label{app:optimizer}
+
+\paragraph{Basis construction and probe replay.}
+For each matrix $W\in\mathbb{R}^{m\times n}$, draw an $m\times r$ standard
+Gaussian matrix on the CPU and compute its thin QR factorization. Multiply
+column $j$ of the orthogonal factor by the sign of the corresponding diagonal
+entry of the triangular factor (taking the sign of zero as $+1$). Transfer the
+resulting basis $P$ to the model device. Each basis is sampled once before the
+first update and then before each block of 100 updates. The same $P$ is used for
+all probes, their inverse perturbations, and the final lift within the update.
+This follows the fixed-basis estimator in Lang et al.~\cite{lang2026zomuon};
+the released implementation can resample different bases within a refresh
+update. Our ZO-Muon baseline and all soft variants share the reconstruction.
+
+Each ZO-Muon or soft update draws a base seed $b$ uniformly from
+$\{0,\ldots,10^9-1\}$ and uses $b+i-1$ for probe $i\in\{1,\ldots,q\}$. The seeded stream traverses unique parameters in the
+model's parameter order and draws a standard Gaussian tensor for each, in the
+reduced shape for matrices and the original shape otherwise. For each probe,
+add the perturbation to the weights, measure the loss, then subtract that
+perturbation using the same seed and bases. With the resulting scalar
+coefficients $a_i$, replay the seeds to accumulate $A_i=a_iZ_i$ for each
+reduced matrix and divide the sum by $q$ to obtain $H$. The variance rule
+needs a second replay to sum the energies of the centered contributions
+$A_i-H$. Neither replay makes new model calls. MeZO instead reuses one
+full-space direction and adds offsets $+\varepsilon,-2\varepsilon,+\varepsilon$
+in sequence, evaluating at the two perturbed weights before applying the
+update. These in-place perturbations cancel in exact arithmetic.
+
+\paragraph{ZO-Muon's quintic map.}
+Given $H\in\mathbb{R}^{r\times n}$, set $X_0=H/(\frob{H}+10^{-7})$ and
+transpose $X_0$ if $r>n$, so the left Gram matrix is built along the smaller
+dimension. For $t=0,\ldots,4$ compute in FP32
+\begin{equation}
+ C_t=X_tX_t^\top,\qquad
+ B_t=-4.7750C_t+(2.0315C_t)C_t,\qquad
+ X_{t+1}=3.4445X_t+B_tX_t .
+ \label{eq:quintic}
+\end{equation}
+Undo the transpose if applied and return the resulting matrix for lifting by
+$P$. The coefficients, additive normalization constant, and five fixed steps
+come from the released ZO-Muon polynomial~\cite{lang2026zomuon}. The output
+approximates a polar factor; its nonzero singular values need not equal one.
+
+\paragraph{Soft inverse square root.}
+If $H=0$, return zero. Otherwise choose a binary scale $2^k$ such that
+$\max(\max_{ij}|H_{ij}|,\sqrt{\rho})/2^k\in[1/2,1)$.
+Set $\widetilde H=2^{-k}H$, $\widetilde\rho=2^{-2k}\rho$,
+$M=\widetilde H\widetilde H^\top+\widetilde\rho I_r$, and $s=\frob{M}$.
+Positive damping makes $M$ positive definite in exact arithmetic. The common
+scaling leaves the target filtered matrix unchanged and keeps the entries at
+a manageable scale when forming $M$. With $Y_0=M/s$ and $K_0=I_r$, the coupled
+Newton--Schulz step is
+\begin{equation}
+ R_t=\tfrac12(3I_r-K_tY_t),\qquad
+ Y_{t+1}=Y_tR_t,\qquad K_{t+1}=R_tK_t .
+ \label{eq:coupled-ns}
+\end{equation}
+Both products use the same $R_t$ computed from the old iterates. Here $K_t$
+approximates $(M/s)^{-1/2}$; the solver returns
+$K_t\widetilde H/\sqrt{s}$ after its stopping checks. It uses FP32 matrix
+arithmetic and accepts an iterate when the inverse residual
+$\frob{K_tY_0K_t-I_r}$ is at most $10^{-4}$, provided the roundoff check
+$\epsilon_{32}\frob{Y_0}\frob{K_t}^2\leq 10^{-3}$ also passes, where
+$\epsilon_{32}$ is FP32 machine epsilon. These are fixed numerical checks, not
+an error guarantee for every matrix. The cap is 50 steps. At $\rho=0$, the
+intended map is the partial polar factor, which leaves null modes at zero:
+the checks use the principal submatrices indexed by the nonzero rows of
+$\widetilde H$. The solver can still reject rank deficiency within those rows.
+It stops with an error if the checks fail at the cap, the roundoff check fails
+when the residual first meets tolerance, or the arithmetic becomes invalid.
+It also stops if scaling erases any nonzero entry of $H$ or a positive
+$\rho$ is unrepresentable after scaling. It never adds a damping floor or
+falls back to an SVD.
+
+\paragraph{Energy-and-shape approximation.}
+Let $E=\frob{H}^2$ and $S=\sum_{i=1}^q\frob{A_i-H}^2$. Expanding the
+squares and using $\sum_i A_i=qH$ gives
+\begin{align}
+ S &= \sum_i\frob{A_i}^2-qE\\
+   &= q(q-1)E-2\sum_{1\leq i<j\leq q}\langle A_i,A_j\rangle_F ,
+ \label{eq:rho-identity}
+\end{align}
+where $\langle\cdot,\cdot\rangle_F$ sums the products of corresponding entries.
+The shortcut drops the cross terms. This explains why the two damping rules
+agree if the pairwise inner products sum to zero, and why the shortcut can
+miss when the contributions have a shared component. The reduced estimate
+contains both signal and noise; its energy is not a separate noise measurement.
+In the implementation, the variance rule sums nonnegative centered energies
+directly; it does not evaluate Eq.~\eqref{eq:rho-identity} by subtracting large
+energies. Both rules compute squared norms by dividing each input by its largest
+absolute entry before the FP32 norm (returning zero for an all-zero input), then
+rescaling the scalar and squaring it in double precision.

@@ -1,0 +1,71 @@
+\section{Data and scoring}\label{app:data}
+
+\paragraph{Sources and fixed partitions.}
+Our source is the labeled training split of the Hugging Face dataset
+\texttt{stanfordnlp/sst2}. Each of the 67,349 rows contains an index, review text,
+and sentiment (0 negative, 1 positive). We pin revision
+\texttt{8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb}.
+For duplicate detection, we split the sentence on Unicode
+whitespace and rejoin with single spaces, preserving case and punctuation. Among
+rows with the same normalized input, we keep the first source ID in lexicographic
+order if all labels agree; if labels conflict, we discard the entire group. This
+removes 366 duplicate rows and 10 conflicting rows, leaving 66,973 rows, of which
+64,473 are unused.
+
+The split code fills training, validation, then held-out. Each step chooses the
+unused row that brings the partition's positive fraction closest to that of the
+cleaned pool. Ties use SHA-256 ranks from seed 42, the partition name, and the
+normalized input hash. The resulting (negative, positive) counts are
+$(443,557)$ for training, $(221,279)$ for validation, and $(443,557)$ for held-out
+scoring. All three are custom splits of the source training file. The manifest
+\path{data/manifests/sst2/manifest.json} records ordered IDs, hashes and overlap
+checks. Reversing the source order produces the same manifest. We use normalization
+only to detect overlap; the prompt uses the original sentence.
+
+\paragraph{Model and prompts.}
+The model and slow OPT tokenizer are both from \texttt{facebook/opt-125m} at
+revision \texttt{27dcfa74d334bc871f3234de431e71c6eeba5dd6}. We keep the tied
+pretrained language modeling head and tune all 125,239,296 unique parameters,
+counting shared weights once. Model forwards use FP32 with eager attention, dropout
+disabled, and no key/value cache. Following the MeZO prompt~\cite{mezo2023},
+we strip the sentence's outer whitespace and append the literal suffix
+\verb| It was|. In candidate order, append \verb| terrible| for label 0 or
+\verb| great| for label 1. Both suffixes start with one space; the complete prompts
+have no demonstrations, added newline, or terminal punctuation after the answer.
+For instance, frozen training row 283 (label 1) yields the two complete strings:
+\begin{verbatim}
+acted by diane lane and richard gere . It was terrible
+acted by diane lane and richard gere . It was great
+\end{verbatim}
+
+\paragraph{Tokenization and batches.}
+Encode each completed string as a unit with beginning-of-sequence token ID 0. The
+answer span is the token-count difference between the completed encoding and the
+encoded prompt without its answer. We check that this prefix is unchanged and that the
+suffix has exactly one token: ID 6587 for \texttt{terrible} or 372 for
+\texttt{great}, each including its preceding space. If a sequence exceeds 2,048 tokens, we keep
+the beginning-of-sequence token and the last 2,047 tokens, including the answer.
+The longest training and validation strings had 60 and 61 tokens (including the
+answer and beginning-of-sequence token); neither split needed truncation.
+
+Within a batch, each example contributes two adjacent rows. We left-pad all rows
+with token ID 1 to the next multiple of eight at or above the longest row. The
+attention mask excludes only inserted padding, and the answer mask marks just the
+label token. A model forward processes both candidates for up to 16 examples at
+once. Evaluation keeps the final partial batch, so a full pass uses 32 forwards
+for validation (last batch of four examples) or 63 for held-out scoring (last
+batch of eight), before accounting for any calls repeated in recovery. Training
+keeps the eight-example final batch of each shuffled epoch as well.
+
+\paragraph{Score and loss.}
+The score $s_j(a;\theta)$ averages the log probabilities of answer $a$'s tokens for
+example $j$. For the answer token at position $t$, take the logits at $t-1$ and
+normalize over the vocabulary; prompt and padding tokens are not targets. SST-2
+has one token per answer. For target $y_j\in\{0,1\}$, the loss is
+\[
+  -s_j(y_j;\theta) + \log\bigl(\exp s_j(0;\theta)+\exp s_j(1;\theta)\bigr).
+\]
+The minibatch objective $\ell_B$ averages this candidate cross-entropy over $B$.
+This second normalization compares the correct label to the other candidate.
+The prediction is the larger-scoring candidate, with ties going to candidate 0.
+For both accuracy and mean loss, evaluation gives every example equal weight.

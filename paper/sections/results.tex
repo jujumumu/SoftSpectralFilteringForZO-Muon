@@ -1,0 +1,77 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Accuracy at a fixed forward budget}
+
+The validation-selected soft setting, $c=4$, reached 84.73\% mean held-out
+accuracy, compared with 81.23\% for ZO-Muon and 83.93\% for MeZO
+(Table~\ref{tab:results-original}). The soft setting beat ZO-Muon on all three
+paired seeds, with a mean gain of 3.50 percentage points. Its gain over MeZO
+was 0.80 points and was positive on two of the three seeds. Held-out
+cross-entropy was lowest on average for $c=4$, though close to MeZO's. At
+$c=0.25$, accuracy was slightly higher than ZO-Muon's and cross-entropy was worse.
+The per-seed scores and selected checkpoints are in
+Table~\ref{tab:results-original-by-seed}.
+
+\input{tables/results_original.tex}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figure1_learning_curves.pdf}
+\caption{Validation learning curves for the original OPT-125M/SST-2 comparison.
+Lines show the mean and bands show $\pm$ one sample SD across training seeds
+0--2 on the same 500 validation examples. Accuracy and candidate cross-entropy
+(CE) are measured at each validation point with no smoothing. All axes are
+linear. The accuracy axis starts at 50\% to include the region around chance;
+the loss axis starts at zero.}
+\label{fig:original-validation}
+\end{figure}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.61\linewidth]{figure2_damping_sensitivity.pdf}
+\caption{Exploratory validation accuracy after 20,000 retained training forwards.
+Each point is the mean $\pm$ sample SD across seeds 6--8 on the same
+500 validation examples. The base-2 coefficient axis spaces doublings equally;
+the linear accuracy axis starts at 81\% to show differences among these
+endpoints.}
+\label{fig:exploratory-damping}
+\end{figure}
+
+The validation trajectories show why checkpoint choice matters
+(Figure~\ref{fig:original-validation}). At 3,000 training forwards, ZO-Muon
+averaged 81.53\% validation accuracy. By 20,000 it fell to 70.80\%, and its
+validation cross-entropy rose from 0.429 to 0.560. Soft $c=4$ ended at 84.27\%
+validation accuracy and MeZO at 83.60\%. The held-out table uses the selected
+checkpoints, which for ZO-Muon came at 2,000--6,000 forwards. The appendix
+training-loss curves (Figure~\ref{fig:logged-training-loss}) also show an early
+drop followed by a rise in ZO-Muon's recorded center loss. This is the behavior
+of the baseline at the rate selected by our short search.
+
+\subsection{Sensitivity to damping strength}
+
+The original validation search chose the largest coefficient it tested,
+$c=4$. On exploratory seeds 6--8, both $c=8$ and $c=16$ improved on $c=4$ on
+every seed at the fixed validation endpoint (Figure~\ref{fig:exploratory-damping}).
+Their mean accuracies were 86.07\% and 86.13\%, versus 84.00\% for $c=4$.
+The order of $c=8$ and $c=16$ changed across seeds. These runs show that damping
+strength mattered over the tested range. The two higher coefficients were too close in mean accuracy to pick a
+preferred one from this sweep, and we did not run higher coefficients to the
+full endpoint. The validation endpoint scores and the separate held-out audit appear in
+Tables~\ref{tab:exploratory-endpoints} and~\ref{tab:exploratory-heldout}.
+
+
+
+\subsection{Cost of computing the damping scale}
+
+At $c=8$, the energy-and-shape shortcut had a median relative damping error of
+0.301\% against the variance rule, using saved scalar statistics for 1,110
+reduced estimates (Table~\ref{tab:shortcut-damping-error}). This measures
+agreement on fixed estimates. In training, the two rules can produce different trajectories:
+the selected-checkpoint held-out means were 85.17\% for the shortcut and
+85.37\% for the variance rule on seeds 6--8 (Table~\ref{tab:exploratory-heldout}).
+In the matched seed-7 window, recorded step time per training forward fell from
+0.3383 to 0.2875 seconds with the shortcut, a 15.0\% reduction
+(Table~\ref{tab:shortcut-timing}). Both rules use the same number of model
+calls per step. The timer excludes validation and checkpointing, and the small
+accuracy gap does not establish equivalence between the rules.

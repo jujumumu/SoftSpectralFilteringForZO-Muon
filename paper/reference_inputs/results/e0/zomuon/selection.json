@@ -1,0 +1,48 @@
+{
+  "budget": 2000,
+  "candidates": [
+    {
+      "final": {
+        "accuracy": 0.698,
+        "loss": 0.5757191567381156
+      },
+      "final_training_forwards": 2000,
+      "input_hash": "9cd90e9ca84deecff4d548f8de7f8089b96c70a561cda4b8649dc688d608fc53",
+      "rate": 0.0033333333333333335,
+      "task_id": "trial_0",
+      "unused_training_budget": 0
+    },
+    {
+      "final": {
+        "accuracy": 0.768,
+        "loss": 0.49531929832244065
+      },
+      "final_training_forwards": 2000,
+      "input_hash": "c13f37c61206d0963a1af39f4ace0e2ca764d917c7edc828fa1f1d5e29f9c91e",
+      "rate": 0.01,
+      "task_id": "trial_1",
+      "unused_training_budget": 0
+    },
+    {
+      "final": {
+        "accuracy": 0.786,
+        "loss": 0.4640546322108126
+      },
+      "final_training_forwards": 2000,
+      "input_hash": "e3a35e94d09ca42421d11aaa53b0c5e07e645caa79382c3aff31d8b683ec2d81",
+      "rate": 0.03,
+      "task_id": "trial_2",
+      "unused_training_budget": 0
+    }
+  ],
+  "chosen_rate": 0.03,
+  "chosen_task_id": "trial_2",
+  "criterion": "final trial accuracy, lower final loss, smaller learning rate",
+  "input_hashes": [
+    "9cd90e9ca84deecff4d548f8de7f8089b96c70a561cda4b8649dc688d608fc53",
+    "c13f37c61206d0963a1af39f4ace0e2ca764d917c7edc828fa1f1d5e29f9c91e",
+    "e3a35e94d09ca42421d11aaa53b0c5e07e645caa79382c3aff31d8b683ec2d81"
+  ],
+  "schema": "e0-selection-v1",
+  "study_id": "472cf6a71adcf60c4fdc49dfd751c4ca9cc775aca8e9fc7d744450979a477e69"
+}

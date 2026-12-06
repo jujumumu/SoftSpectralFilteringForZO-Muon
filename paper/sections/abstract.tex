@@ -1,0 +1,19 @@
+\begin{abstract}
+Zeroth-order Muon (ZO-Muon) transforms a gradient estimate built from a few
+loss evaluations, raising the question of how strongly to reweight its weak
+singular modes.
+We keep its subspace estimator fixed and test a soft spectral filter with
+damping set by the disagreement among probe contributions.
+On OPT-125M fine-tuning for SST-2, with 20,000 training forwards per run, the
+validation-selected soft setting achieved 84.73\% mean held-out accuracy across
+three seeds, compared with 81.23\% for our reconstructed ZO-Muon baseline
+and 83.93\% for MeZO.
+Larger damping coefficients improved on the original setting at the exploratory
+validation endpoint, but this sweep did not identify an optimum.
+At matched weights and minibatches, soft updates were smaller than ZO-Muon
+updates and did not consistently align better with the minibatch gradient, leaving
+the cause of the accuracy gain unresolved.
+A cheaper rule for setting the damping used 15\% less recorded step time per
+training forward in one matched window; its held-out accuracy was 0.20 percentage
+points lower on average than the variance-based rule at the same coefficient.
+\end{abstract}
