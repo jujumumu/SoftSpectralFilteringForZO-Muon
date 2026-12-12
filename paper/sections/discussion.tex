@@ -1,32 +1,20 @@
 \section{Discussion and conclusion}
 \label{sec:discussion}
 
-\paragraph{What the update diagnostic shows.}
-At 15 saved ZO-Muon states and their next minibatches, soft $c=4$ had higher
-cosine to the minibatch gradient in five cases and a higher inner product in
-none, relative to ZO-Muon (Table~\ref{tab:alignment}). The median soft-to-ZO-Muon
-update-norm ratio was 0.483. The inner product depends on both the angle and
-the norm, and even the norm-independent cosine did not improve consistently.
-These local comparisons therefore give little support to better gradient
-alignment as an explanation of the accuracy gain. The smaller norm makes
-step size a concrete alternative explanation. The diagnostic uses ZO-Muon
-reference trajectories; it does not measure realized loss changes or the
-gradients along the soft trajectories.
+The soft filter improved held-out accuracy over our reconstructed ZO-Muon at
+this forward budget. The smaller, mixed gap against MeZO and the use of a single
+model and task limit how far this result generalizes.
 
-A lower-rate ZO-Muon run could test whether smaller steps account for the gain.
-A sharper comparison would match matrix update norms while comparing the
-quintic, the raw reduced estimate, and the soft map. Our comparisons lack
-those controls, and the matched rates and local alignment measurements cannot
-separate the effects of spectral reweighting, step size, and the numerical
-solver.
+The matched-state diagnostic gives little support to better gradient alignment
+as the explanation. It compares proposed updates on ZO-Muon reference
+trajectories, rather than measuring realized loss changes during soft-filter
+training. A lower-rate ZO-Muon run could test a step-size explanation. A sharper
+control would match matrix update norms when comparing the quintic transform,
+the raw reduced estimate, and the soft filter.
 
-At the fixed forward budget, the validation-selected soft filter improved on
-our ZO-Muon baseline on OPT-125M/SST-2. The small, mixed difference versus
-MeZO and the unresolved role of step size limit what we can say about soft
-filtering more broadly. The shortcut offers a way to remove the extra
-variance replay without changing the forward budget.
-These results come from one model and one task; they do not establish whether
-the gain transfers to other settings.
+The sweep shows that the damping choice matters without identifying an optimum.
+The energy-and-shape rule removes the extra replay, but the timing result is
+limited to the measured window.
 
 \paragraph{Reproducibility.}
 The repository includes optimizer and evaluation code, pinned dependencies, and
@@ -42,7 +30,5 @@ We thank the UC Berkeley EECS 182 course staff, especially Professor Gireeja
 Ranade and Mert Cemri, for advising this project.
 
 \paragraph{AI Use.}
-We used OpenAI's Codex as an AI assistant throughout the project, including
-for boilerplate code and training run scripts. We reviewed the soft spectral
-filtering code to verify that it implemented our ideas. The research question,
-hypothesis, and experimental designs were all developed by the authors.
+We used OpenAI's Codex throughout the project; see
+Appendix~\ref{app:ai-use} for details.

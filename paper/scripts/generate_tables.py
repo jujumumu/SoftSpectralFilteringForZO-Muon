@@ -743,6 +743,30 @@ def settings_tables(inputs, e1, selection):
     }
 
 
+def compute_table(inputs):
+    rows = keyed(inputs.csv(f"{E1}/runtime.csv"), lambda row: row["config"])
+    require(rows.keys() == METHODS.keys(), "Unexpected main-comparison runtime roster")
+    stages = (
+        ("Training steps", "training_step_seconds"),
+        ("Validation", "validation_seconds"),
+        ("Checkpoint saves and registration", "checkpoint_save_seconds"),
+        ("Committed held-out scoring", "test_committed_scorer_seconds"),
+    )
+    costs = [(label, math.fsum(metric(row[column]) for row in rows.values()))
+             for label, column in stages]
+    costs.append(("Recorded subtotal", math.fsum(seconds for _, seconds in costs)))
+    return table(
+        "main-compute",
+        "Recorded elapsed time for the 15 full runs and 15 rate trials in the "
+        "main comparison. Reused baseline work is counted once. Replay, basis "
+        "refresh, and solver time are included in training steps. This subtotal "
+        "excludes later studies, readiness checks, and unrecorded overhead.",
+        "@{}lr@{}",
+        ("Stage", "Hours"),
+        [(label, f"{seconds/3600:.3f}") for label, seconds in costs],
+    )
+
+
 def generate(inputs):
     e1, e0 = original(inputs)
     selection = inputs.json(f"{E1}/c_selection.json")
@@ -751,6 +775,7 @@ def generate(inputs):
         **original_tables(e1, e0, selection),
         **exploratory_table(inputs),
         **diagnostics_tables(inputs),
+        "main_compute": compute_table(inputs),
     }
 
 

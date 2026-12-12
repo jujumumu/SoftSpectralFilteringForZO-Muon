@@ -16,6 +16,7 @@ dependencies = [
   "pytest>=8,<10",
   "ruff>=0.14,<1",
   "rich>=14,<15",
+  "safetensors>=0.8,<1",
 ]
 
 [tool.hatch.build.targets.wheel]

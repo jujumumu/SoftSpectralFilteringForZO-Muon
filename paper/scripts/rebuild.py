@@ -36,7 +36,7 @@ def main():
         subprocess.run([sys.executable, str(PAPER / "scripts" / script),
                         "--repo-root", str(INPUTS), "--output-dir", str(output / folder)],
                        check=True, env=env)
-    print(f"Rebuilt all 3 paper figures and 12 paper tables in {output}")
+    print(f"Rebuilt all 3 paper figures and 13 paper tables in {output}")
 
 
 if __name__ == "__main__":

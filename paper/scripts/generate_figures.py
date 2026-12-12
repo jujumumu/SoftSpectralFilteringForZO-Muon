@@ -377,7 +377,7 @@ def plot_figures(data: dict, output: Path) -> str:
             ax.plot(x, y, style, color=COLORS[method], label=LABELS[method], linewidth=1.6)
             ax.fill_between(x, [a-b for a, b in zip(y, sd, strict=True)],
                             [a+b for a, b in zip(y, sd, strict=True)],
-                            color=COLORS[method], alpha=.13, linewidth=0)
+                            color=COLORS[method], alpha=.22, linewidth=0)
         ax.set(xlim=(0, 20000), xlabel="Training forward evaluations", ylabel=ylabel, title=title)
         ax.set_xticks([0, 5000, 10000, 15000, 20000], ["0", "5k", "10k", "15k", "20k"])
         ax.grid(axis="y", alpha=.18, linewidth=.6)

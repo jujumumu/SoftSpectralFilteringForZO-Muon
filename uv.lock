@@ -158,6 +158,7 @@ dependencies = [
     { name = "pyyaml" },
     { name = "rich" },
     { name = "ruff" },
+    { name = "safetensors" },
     { name = "torch" },
     { name = "transformers" },
 ]
@@ -170,6 +171,7 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6,<7" },
     { name = "rich", specifier = ">=14,<15" },
     { name = "ruff", specifier = ">=0.14,<1" },
+    { name = "safetensors", specifier = ">=0.8,<1" },
     { name = "torch", specifier = ">=2.8,<3" },
     { name = "transformers", specifier = ">=4.57,<5" },
 ]

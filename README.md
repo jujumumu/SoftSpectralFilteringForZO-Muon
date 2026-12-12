@@ -3,7 +3,12 @@
 Code and reproduction materials for the [paper](paper/main.pdf) by Andy Chen,
 Victor Lee, Bryan Li, and Justin Mu. We compare MeZO, a reconstructed ZO-Muon
 baseline, and two ways to set the damping for a soft spectral filter when
-fine-tuning OPT-125M on SST-2.
+fine-tuning OPT-125M on SST-2. The results describe the tested settings;
+the experiments do not isolate the effect of smaller updates from spectral
+reweighting.
+
+To check the reported results without training a model, start with
+[the offline rebuild](#rebuild-the-paper-figures-and-tables).
 
 ## Findings
 
@@ -21,15 +26,17 @@ held-out scores at checkpoints chosen on validation.*
 
 ## Rebuild the paper figures and tables
 
-From the root of this directory, with Python 3.11 or newer:
+Use Python 3.12 for the commands below. This path installs only the paper
+requirements. Training and tests use a separate Python 3.12 environment (see
+below).
 
 ```sh
-python3 -m venv .venv-paper
+python3.12 -m venv .venv-paper
 .venv-paper/bin/python -m pip install -r paper/requirements-figures.txt
 .venv-paper/bin/python paper/scripts/rebuild.py
 ```
 
-This regenerates **all three figures and all 12 tables** included in the paper,
+This regenerates **all three figures and all 13 tables** included in the paper,
 plus the early-screen table that supports the tuning appendix. The rebuild
 took **about 10 seconds on our Mac** with dependencies already installed and
 a fresh Matplotlib cache. It needs no PyTorch, GPU, checkpoint, or dataset
@@ -38,13 +45,14 @@ before running the three generators.
 
 | Paper exhibit | Output and source |
 | --- | --- |
-| Figure 1, validation accuracy and loss | `paper/figures/figure1_learning_curves.pdf`; scheduled E1 validation measurements for seeds 0–2. |
+| Figure 1, validation accuracy and loss | `paper/figures/figure1_learning_curves.pdf`; scheduled main-comparison validation measurements for seeds 0–2. |
 | Figure 2, damping sensitivity | `paper/figures/figure2_damping_sensitivity.pdf`; follow-up and confirmation validation endpoints for seeds 6–8. |
 | Figure A1, training loss | `paper/figures/figureA1_training_loss.pdf`; 78,000 saved scalar step records, compressed. |
 | Tables 1–2 and A1, A4–A10 | `paper/tables/`; settings, held-out scores, exploratory results, alignment, damping error, and timing. `results_inputs.json` lists the generator's exact input paths. |
+| Table A11, recorded compute | `paper/tables/main_compute.tex`; archived recorded times for the main comparison and its rate trials. |
 | Tables A2–A3 | `paper/tables/tuning_learning_rates.tex` and `tuning_original_c.tex`; the completed trials and validation-based selections. |
 
-`paper/reference_inputs/manifest.json` lists the **113 saved inputs** and their
+`paper/reference_inputs/manifest.json` lists the **114 saved inputs** and their
 SHA-256 digests. [Input provenance](paper/REFERENCE_INPUTS.md) describes what
 was copied and how the release removes machine-specific paths. The generators
 also emit CSVs with the numerical plot values. Those values and the table cells
@@ -61,10 +69,49 @@ curl -fL https://media.neurips.cc/Conferences/2015/Styles/nips15submit_e.sty \
 latexmk -cd -pdf -interaction=nonstopmode -halt-on-error paper/main.tex
 ```
 
+## Download and verify checkpoints
+
+The [paper-v1 release](https://github.com/jujumumu/SoftSpectralFilteringForZO-Muon/releases/tag/paper-v1) has 31 independent downloads:
+15 for the main comparison, 12 for the exploratory comparison, and four extra
+baseline seeds. These are the full FP32 OPT-125M model weights selected on
+validation and used to score SST-2 in the paper. Each ZIP contains a
+`.safetensors` file, checkpoint metadata, and the upstream OPT license and
+attribution. The weights are for evaluation; the ZIPs do not include state for
+resuming training. The OPT weights carry their upstream noncommercial research
+terms, separate from the code license.
+
+The [download index](checkpoints/README.md) lets you pick a method and seed.
+The [checkpoint manifest](checkpoints/manifest.json) identifies each asset by
+method, seed, and selection position; it includes the saved correct count (out
+of 1,000), candidate cross-entropy, byte size, and SHA-256 checksum. For example,
+`opt125m-sst2-soft-c4-seed0.zip` is the original variance-based soft filter at
+`c = 4` for seed 0. You only need the ZIPs for the checkpoints you want to verify.
+Leave each ZIP intact and run the following from the repository root:
+
+```sh
+uv sync --locked --python 3.12
+.venv/bin/python scripts/prepare_data.py
+.venv/bin/python scripts/verify_checkpoints.py \
+  --assets-dir /path/to/downloaded/zips --checkpoint opt125m-sst2-soft-c4-seed0 --device mps
+```
+
+Omit `--checkpoint` for all 31, or repeat it to select several. Use `--list` to
+see the IDs and `--integrity-only` to check archives without running a model.
+The verifier checks archive and tensor checksums before loading the weights,
+fetches only the pinned OPT configuration and tokenizer, then uses the paper's
+FP32 evaluator on the fixed held-out SST-2 split. It prints `PASS` only when every
+requested model scores the exact saved number correct and its candidate loss is
+within `0.0001` of the saved value. It prints `FAIL` and exits nonzero if a check
+fails. MPS is the reference device; `--device cpu` is available, but numerical
+results can differ across backends. It does not train or change the saved results.
+
+These downloads are separate from the [offline figure and table rebuild](#rebuild-the-paper-figures-and-tables).
+
 ## Run new OPT-125M/SST-2 experiments
 
 The paper training environment was Python 3.12.16 with PyTorch 2.15.0 in FP32
-on an Apple M5 Pro (MPS). Install [uv](https://docs.astral.sh/uv/) and use the locked dependencies:
+on an Apple M5 Pro (MPS). Training and tests require Python 3.12 (`>=3.12,<3.13`).
+Install [uv](https://docs.astral.sh/uv/) and use the locked dependencies:
 
 ```sh
 uv sync --locked --python 3.12
@@ -76,7 +123,7 @@ The first script downloads the pinned public SST-2 training parquet, rebuilds
 our custom 1,000/500/1,000 split with seed 42, and verifies the checked-in
 manifest. The second caches the pinned OPT-125M weights and slow tokenizer and
 checks the weight checksum; it does not load the model. Neither dataset text
-nor model weights ship in this directory. The configuration and source revisions
+nor model weights are stored in the Git checkout. The configuration and source revisions
 are in [`configs/foundation.yaml`](configs/foundation.yaml).
 
 To run just the pinned pretrained model on the validation split:
@@ -160,7 +207,16 @@ timing exhibits rebuild without running this command.
 
 ## Tests
 
-After `uv sync`, run `.venv/bin/python -m pytest -q tests paper/tests`. The tests
-use small fixtures and do not run OPT-125M. Data- and tokenizer-backed tests
+After `uv sync --locked --python 3.12`, try the existing synthetic training and
+scoring workflow first:
+
+```sh
+.venv/bin/python -m pytest -q tests/test_e0_workflow.py -k test_full_shared_workflow_and_zero_load_rerun
+```
+
+This exercises the MeZO and ZO-Muon paths with tiny fixtures. It does not fetch
+data or weights and does not reproduce an OPT result. For the full suite run
+`.venv/bin/python -m pytest -q tests paper/tests`. The locked environment
+already includes `psutil`. These tests do not run OPT-125M. Data- and tokenizer-backed tests
 skip until their inputs are cached; MPS-specific tests skip when MPS is absent.
 See [third-party notices](THIRD_PARTY_NOTICES.md) for code sources and licenses.

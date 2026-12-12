@@ -1,0 +1,14 @@
+\clearpage
+\section{Recorded compute}
+\label{app:compute}
+
+Table~\ref{tab:main-compute} sums the recorded times for the main comparison on
+an Apple M5 Pro, including its learning-rate trials and the reused baseline
+runs. It is a subtotal for those runs, not total project wall-clock time or
+measured GPU utilization.
+
+\begingroup
+\let\computetable\table
+\renewcommand{\table}[1][]{\computetable[H]}
+\input{tables/main_compute.tex}
+\endgroup

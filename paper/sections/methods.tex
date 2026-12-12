@@ -37,8 +37,9 @@ refresh inside the probe loop.
 The matrix weight update is $W\leftarrow W-\eta P\,T(H)$, where $T$ is the
 matrix transform and $\eta$ is the matrix learning rate. ZO-Muon uses the released
 five-step quintic approximation to the polar transform; the soft variants use the
-map below. Every unique two-dimensional tensor, including embeddings, takes the
-matrix branch. The remaining tensors use
+map below. Both methods send all unique two-dimensional tensors through the matrix branch
+to keep parameter grouping fixed. This includes the embedding weights, which are
+tied to the output head and updated once. The remaining tensors use
 $b\leftarrow b-\eta_v q^{-1}\sum_i a_i z_{i,b}$ with rate $\eta_v$ and no spectral
 transformation. There is no momentum or weight decay. For comparison, MeZO uses
 one full-space Gaussian direction $z$, the central difference

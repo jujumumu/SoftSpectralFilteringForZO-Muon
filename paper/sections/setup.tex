@@ -20,10 +20,10 @@ Appendix~\ref{app:data} gives the split and prompt details. Training and
 scoring use FP32 model forwards on an Apple M5 Pro via Metal Performance Shaders
 (MPS).
 
-\paragraph{Original comparison and selection.} Our original comparison (E1)
-covers MeZO, ZO-Muon, and variance-based soft filtering at $c\in\{0.25,1,4\}$
-on paired training seeds 0--2. We reuse the corresponding runs and held-out
-results from the five-seed baseline study (E0).
+\paragraph{Main comparison and selection.} We compare MeZO, ZO-Muon, and
+variance-based soft filtering at $c\in\{0.25,1,4\}$ on paired training seeds
+0--2. The corresponding MeZO and ZO-Muon results come from our five-seed
+baseline study.
 Each configuration gets a three-rate search: a rate from the corresponding
 baseline source (MeZO $10^{-7}$, ZO-Muon and soft $10^{-2}$ for matrices),
 one third of that rate, and three times that rate~\cite{mezo2023,lang2026zomuon}.
@@ -36,12 +36,12 @@ nonmatrix rate is fixed at $10^{-7}$.
 Full trajectories start from pretrained weights and use 20,000 training
 forwards each: 300,000 in the original comparison across 15 runs, including
 six reused baseline runs. We evaluate at initialization and every 1,000 training
-forwards, retaining the checkpoint with highest validation accuracy, then lowest loss,
-then earliest position. The headline soft coefficient is selected across seeds
-by mean validation accuracy at those checkpoints, then lower mean loss; on an
-exact tie we prefer $c=1$, then the smaller $c$. These choices precede new held-out
-scoring; the baseline scores were already recorded. Table~\ref{tab:settings-core}
-summarizes the settings, and Appendix~\ref{app:tuning} gives the search outcomes.
+forwards. We select checkpoints by highest validation accuracy, then lowest loss,
+then earliest position. We choose $c$ by mean validation accuracy at those checkpoints,
+then lower mean loss, with ties favoring $c=1$ and then the smaller $c$.
+No held-out scores enter either selection. Table~\ref{tab:settings-core} gives
+settings, Appendix~\ref{app:tuning} gives search outcomes, and
+Appendix~\ref{app:compute} reports logged compute.
 
 \input{tables/settings_core.tex}
 
@@ -50,20 +50,19 @@ minibatch size, perturbation size, and validation schedule. ZO-Muon and soft
 also share basis and probe seed streams, parameter groups, and the ordinary
 update. They differ in the matrix map and solver. A common matrix rate does not
 match update norms, so the comparison cannot isolate a change in direction.
-The shared training budget gives MeZO 10,000 two-forward updates and the ZO
-family 4,000 five-forward updates; wall-clock time is not matched. Validation
-and test calls are counted separately. The rate-search budget is the same per
-configuration, but the soft family also selects among three damping settings
-using full runs. The short trials do not establish the best full-run rates.
+MeZO is a reference baseline: it uses two-sided full-space probes instead of
+one-sided subspace probes and takes 10,000 two-forward updates instead of 4,000
+five-forward updates. We match training calls, not update counts or wall-clock
+time, and count evaluation calls separately. Each configuration gets the same
+short rate screen. Those screens select the largest tested rates, so they do not
+establish the best rates for full runs. Soft filtering also gets a choice of three
+coefficients based on full runs, which gives it more selection opportunities.
 
 \paragraph{Exploratory comparisons and diagnostics.} We separately compare
 variance $c=4,8,16$ and energy-and-shape $c=8$ at the fixed matrix rate $0.03$ on
-seeds 6--8. These trajectories build on validation screening; eligible runs for
-seeds 6--7 were reused or continued, and the seed-8 runs start fresh. We compare
-validation accuracy at 20,000 retained training forwards.
-The later held-out audit uses validation-selected checkpoints and imports the
-already recorded seed-8 scores. We use sample standard deviation across seeds
-to describe variation from training on fixed data.
+seeds 6--8. The sweep compares validation accuracy at 20,000 retained training
+forwards. A separate audit scores validation-selected checkpoints on the same
+held-out examples as the main comparison (Appendix~\ref{app:results}).
 
 To assess update alignment, we use the saved ZO-Muon states at 0, 5k, 10k, 15k,
 and 20k training forwards for seeds 0--2. From each state and its next minibatch,

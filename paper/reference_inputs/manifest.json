@@ -331,6 +331,11 @@
       "public_sha256": "4404082dd7c6149d42d1f1542c9be377405daabf56cf0497c56e7d8945ef9129",
       "source_sha256": "aa7684724bf6a08fedcd5c7bf7b01e4bb1e86033273dd7345b3ee7b575f79227"
     },
+    "results/e1/sst2/runtime.csv": {
+      "projected": false,
+      "public_sha256": "bfdca774eb30022976f74902007117860836226e9d11532dfe405f7d81470e1b",
+      "source_sha256": "bfdca774eb30022976f74902007117860836226e9d11532dfe405f7d81470e1b"
+    },
     "results/e1/sst2/seeds.csv": {
       "projected": true,
       "public_sha256": "ad887be3793189017ec0189a16998c46229eed50925355252a9101cb416be6b0",
