@@ -243,7 +243,8 @@ def original_tables(e1, e0, selection):
             r"1,000 held-out examples. Accuracy SD is in percentage points; CE is candidate "
             r"cross-entropy. "
             r"* marks the soft setting chosen by validation. The two baseline rows reuse "
-            r"matching E0 runs. For the selected soft setting, paired accuracy differences "
+            r"seeds 0--2 from the five-seed baseline study. For the selected soft setting, "
+            r"paired accuracy differences "
             r"(percentage points, seeds 0--2 in order) are "
             f"${paired_gains('zomuon')}$ versus ZO-Muon and ${paired_gains('mezo')}$ versus MeZO.",
             "lrr",
@@ -273,7 +274,7 @@ def original_tables(e1, e0, selection):
         "results_baseline_variability": table(
             "results-baseline-variability",
             r"Five-seed baseline "
-            r"variability (E0, seeds 0--4). Mean $\pm$ sample SD across validation-selected "
+            r"variability (seeds 0--4). Mean $\pm$ sample SD across validation-selected "
             r"checkpoints, "
             r"scored on the same held-out SST-2 split. Accuracy SD is in percentage points; CE "
             r"is candidate "
@@ -702,7 +703,7 @@ def settings_tables(inputs, e1, selection):
             "Original matrix filter",
             "Five-step FP32 quintic",
             r"Use the released polynomial \cite{lang2026zomuon}; coefficients and normalization "
-            r"in the methods supplement.",
+            r"are in Appendix~\ref{app:optimizer}.",
         ),
         (
             "Soft matrix filter",

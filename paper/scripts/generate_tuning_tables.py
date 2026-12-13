@@ -352,7 +352,8 @@ def main() -> None:
                 "(\\%) / cross-entropy after 2,000 training forwards on tuning seed 5. "
                 r"The anchor $\eta_0$ is the all-parameter rate for MeZO and the matrix rate for "
                 r"ZO-Muon and soft. Their nonmatrix rate was fixed at $10^{-7}$. The same baseline "
-                "trials serve E0 and E1. Bold marks the rate selected for each row: higher "
+                "trials serve the five-seed baseline study and the original comparison. "
+                "Bold marks the rate selected for each row: higher "
                 "accuracy, then lower cross-entropy, then smaller rate.",
                 "tab:tuning-rates",
                 "lrrrr",
@@ -360,7 +361,7 @@ def main() -> None:
                 rate_rows,
             ),
             "tuning_original_c.tex": table(
-                "Original soft-coefficient selection (E1). Cells report validation accuracy "
+                "Original soft-coefficient selection. Cells report validation accuracy "
                 "(\\%) / cross-entropy at each seed's selected checkpoint, not necessarily its "
                 "20,000-forward endpoint. We chose each checkpoint by higher accuracy, then "
                 "lower cross-entropy, then earlier position. The bold mean marks the selected "
@@ -372,7 +373,7 @@ def main() -> None:
                 c_rows(args.repo_root, rates),
             ),
             "tuning_exploratory_screen.tex": table(
-                "Exploratory screening, separate from E1. Cells report fixed endpoint validation "
+                "Exploratory screening, separate from the original comparison. Cells report fixed endpoint validation "
                 "accuracy (\\%) / cross-entropy. Seed 6 starts from pretrained weights and "
                 "continues from 2k to 6k and 20k training forwards for promoted candidates. "
                 "The last column is a "

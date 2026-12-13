@@ -22,7 +22,10 @@ scripts to fetch SST-2 and OPT-125M. Data preparation checks that the rebuilt
 splits match the saved manifest. The saved measurements and
 \path{paper/scripts/rebuild.py} regenerate every figure and table without a GPU,
 model weights, or dataset downloads. The README also gives commands for fresh
-fine-tuning runs. Repository:\\
+fine-tuning runs. The
+\href{https://github.com/jujumumu/SoftSpectralFilteringForZO-Muon/releases/tag/paper-v1}{\texttt{paper-v1} release} provides all 31 validation-selected checkpoints used for the
+reported held-out scores. Run \path{scripts/verify_checkpoints.py} to rescore them on the
+same held-out split. Repository:\\
 \url{https://github.com/jujumumu/SoftSpectralFilteringForZO-Muon}.
 
 \paragraph{Acknowledgments.}
